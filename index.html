@@ -3,2358 +3,1041 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ARINC 429 Encoder / Decoder</title>
+
+<title>Flight Test Instrumentation Tools</title>
 
 <style>
 :root {
+    --navy:#17283a;
+    --navy-mid:#213b55;
     --blue:#0078d4;
     --blue-dark:#005a9e;
-    --green:#107c10;
-    --red:#d13438;
-    --border:#d2d2d2;
-    --light:#f5f7f9;
+    --blue-light:#e8f3fc;
+
+    --bg:#eef2f6;
+    --card:#ffffff;
     --text:#242424;
-    --muted:#666;
+    --muted:#66717c;
+    --border:#d2d8de;
+
+    --green:#107c10;
+
+    --shadow:
+        0 3px 12px
+        rgba(0,0,0,.07);
+
+    --shadow-hover:
+        0 8px 22px
+        rgba(0,0,0,.13);
 }
 
-* { box-sizing:border-box; }
+* {
+    box-sizing:border-box;
+}
+
+html {
+    scroll-behavior:smooth;
+}
 
 body {
     margin:0;
-    font-family:"Segoe UI",Arial,sans-serif;
-    background:#eef2f6;
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
     color:var(--text);
+
+    background:var(--bg);
 }
 
+
+/* =========================================================
+   HEADER
+========================================================= */
+
 header {
-    background:#17283a;
-    color:white;
-    padding:20px 32px;
+    color:#ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--navy),
+            #294e70
+        );
+
+    padding:
+        34px
+        30px;
+}
+
+.header-inner {
+    max-width:1400px;
+    margin:auto;
+}
+
+.site-category {
+    margin-bottom:8px;
+
+    color:#9ecbf0;
+
+    font-size:13px;
+    font-weight:700;
+
+    letter-spacing:.8px;
+
+    text-transform:uppercase;
 }
 
 header h1 {
     margin:0;
-    font-size:24px;
+
+    font-size:
+        clamp(
+            27px,
+            4vw,
+            38px
+        );
+
+    font-weight:650;
 }
 
 header p {
-    margin:5px 0 0;
-    color:#cbd5df;
+    max-width:760px;
+
+    margin:
+        10px
+        0
+        0;
+
+    color:#d5e0ea;
+
+    font-size:16px;
+    line-height:1.5;
 }
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+nav {
+    background:#ffffff;
+
+    border-bottom:
+        1px solid
+        var(--border);
+
+    box-shadow:
+        0 2px 6px
+        rgba(0,0,0,.04);
+}
+
+.nav-inner {
+    display:flex;
+
+    max-width:1400px;
+
+    margin:auto;
+
+    padding:
+        0
+        20px;
+}
+
+.nav-link {
+    padding:
+        13px
+        15px;
+
+    color:#374653;
+
+    font-size:14px;
+    font-weight:600;
+
+    text-decoration:none;
+
+    border-bottom:
+        3px solid
+        transparent;
+}
+
+.nav-link:hover {
+    color:var(--blue);
+
+    border-bottom-color:
+        var(--blue);
+}
+
+
+/* =========================================================
+   MAIN LAYOUT
+========================================================= */
 
 main {
     max-width:1400px;
-    margin:22px auto;
-    padding:0 20px 40px;
+
+    margin:
+        28px auto;
+
+    padding:
+        0
+        20px
+        50px;
 }
 
-.card {
-    background:white;
-    border:1px solid var(--border);
-    border-radius:8px;
-    padding:20px;
-    margin-bottom:18px;
-}
 
-.card h2 {
-    margin:0 0 16px;
-    font-size:18px;
-}
+/* =========================================================
+   INTRO
+========================================================= */
 
-.grid {
+.intro {
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-    gap:14px;
+
+    grid-template-columns:
+        1.7fr
+        .8fr;
+
+    gap:18px;
+
+    margin-bottom:30px;
 }
 
-.field label {
-    display:block;
-    font-size:13px;
-    font-weight:600;
-    margin-bottom:5px;
+.intro-card {
+    padding:24px;
+
+    background:#ffffff;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius:10px;
+
+    box-shadow:
+        var(--shadow);
 }
 
-.sub {
-    font-size:11px;
-    color:#777;
-    margin-top:4px;
+.intro-card h2 {
+    margin:
+        0
+        0
+        8px;
+
+    color:#17365d;
+
+    font-size:21px;
 }
 
-input,select,button {
-    width:100%;
-    padding:9px 10px;
-    border-radius:5px;
-    border:1px solid #aaa;
-    font-size:14px;
-}
+.intro-card p {
+    margin:0;
 
-input:focus,select:focus {
-    outline:2px solid rgba(0,120,212,.25);
-    border-color:var(--blue);
-}
-
-button {
-    background:var(--blue);
-    color:white;
-    border:0;
-    cursor:pointer;
-    font-weight:600;
-}
-
-button:hover {
-    background:var(--blue-dark);
-}
-
-.mode-buttons,
-.tabs {
-    display:flex;
-    gap:8px;
-    margin-bottom:18px;
-    flex-wrap:wrap;
-}
-
-.mode-button,
-.tab {
-    width:auto;
-    padding:9px 18px;
-    background:#ddd;
-    color:#222;
-}
-
-.mode-button.active,
-.tab.active {
-    background:var(--blue);
-    color:white;
-}
-
-.input-mode,
-.panel {
-    display:none;
-}
-
-.input-mode.active,
-.panel.active {
-    display:block;
-}
-
-.word-row {
-    display:grid;
-    grid-template-columns:1fr 180px;
-    gap:12px;
-}
-
-.word-input {
-    font-family:Consolas,monospace;
-    font-size:22px;
-    letter-spacing:1px;
-}
-
-.summary {
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
-    gap:10px;
-}
-
-.summary-box {
-    border:1px solid var(--border);
-    border-radius:6px;
-    padding:12px;
-    background:var(--light);
-}
-
-.summary-box .name {
-    font-size:12px;
     color:var(--muted);
+
+    line-height:1.6;
 }
 
-.summary-box .value {
-    font-family:Consolas,monospace;
-    font-size:18px;
-    margin-top:4px;
+.tool-count {
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    flex-direction:column;
+
+    min-height:125px;
+
+    text-align:center;
+
+    background:
+        linear-gradient(
+            145deg,
+            #f5faff,
+            #e8f3fc
+        );
+}
+
+.tool-count strong {
+    color:var(--blue-dark);
+
+    font-size:38px;
+}
+
+.tool-count span {
+    margin-top:3px;
+
+    color:#56636f;
+
+    font-size:13px;
     font-weight:600;
 }
 
-.generated {
-    border:2px solid var(--blue);
-    background:#f5fbff;
+
+/* =========================================================
+   TOOL SECTIONS
+========================================================= */
+
+.tool-section {
+    margin-top:34px;
 }
 
-.generated .value {
-    font-size:23px;
+.section-heading {
+    display:flex;
+
+    align-items:flex-end;
+
+    justify-content:space-between;
+
+    gap:20px;
+
+    margin-bottom:15px;
+}
+
+.section-heading h2 {
+    margin:0;
+
+    color:#17365d;
+
+    font-size:22px;
+}
+
+.section-heading p {
+    max-width:650px;
+
+    margin:
+        5px
+        0
+        0;
+
+    color:var(--muted);
+
+    font-size:14px;
+
+    line-height:1.45;
+}
+
+.section-tag {
+    flex:none;
+
+    padding:
+        5px
+        10px;
+
     color:var(--blue-dark);
-}
 
-/* WORD MAP */
+    background:
+        var(--blue-light);
 
-.bit-container {
-    overflow-x:auto;
-}
+    border:
+        1px solid
+        #a9d2ef;
 
-.field-header {
-    min-width:1150px;
-    display:grid;
-    grid-template-columns:1fr 2fr 19fr 2fr 8fr;
-    gap:2px;
-    margin-bottom:4px;
-}
+    border-radius:20px;
 
-.field-header div {
-    text-align:center;
-    padding:5px 2px;
     font-size:11px;
     font-weight:700;
-    border-radius:3px;
 }
 
-.header-parity { background:#fde7e9; }
-.header-ssm    { background:#fff4ce; }
-.header-data   { background:#e8f3ff; }
-.header-sdi    { background:#e9f7e9; }
-.header-label  { background:#f2e9ff; }
 
-.bits {
-    min-width:1150px;
+/* =========================================================
+   TOOL CARDS
+========================================================= */
+
+.tool-grid {
     display:grid;
-    grid-template-columns:repeat(32,1fr);
-    gap:2px;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(310px,1fr)
+        );
+
+    gap:16px;
 }
 
-.bit {
-    border:1px solid #aaa;
-    text-align:center;
-    padding:7px 1px;
-    font-family:Consolas,monospace;
-    cursor:pointer;
-    user-select:none;
-    transition:
-        transform .08s ease,
-        box-shadow .08s ease,
-        filter .08s ease;
-}
+.tool-card {
+    position:relative;
 
-.bit:hover {
-    transform:translateY(-2px);
-    box-shadow:0 3px 7px rgba(0,0,0,.20);
-    filter:brightness(.96);
-}
-
-.bit:active {
-    transform:translateY(0);
-    box-shadow:inset 0 0 4px rgba(0,0,0,.25);
-}
-
-.bit-number {
-    font-size:10px;
-    color:#555;
-    pointer-events:none;
-}
-
-.bit-value {
-    font-size:18px;
-    font-weight:bold;
-    pointer-events:none;
-}
-
-.parity { background:#fde7e9; }
-.ssm    { background:#fff4ce; }
-.data   { background:#e8f3ff; }
-.sdi    { background:#e9f7e9; }
-.label  { background:#f2e9ff; }
-
-.bit.is-one {
-    outline:2px solid rgba(0,0,0,.45);
-    outline-offset:-3px;
-}
-
-.legend {
     display:flex;
-    flex-wrap:wrap;
-    gap:14px;
-    margin-top:12px;
-    font-size:12px;
+
+    flex-direction:column;
+
+    min-height:285px;
+
+    overflow:hidden;
+
+    color:inherit;
+
+    background:#ffffff;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius:10px;
+
+    text-decoration:none;
+
+    box-shadow:
+        var(--shadow);
+
+    transition:
+        transform .12s ease,
+        box-shadow .12s ease,
+        border-color .12s ease;
 }
 
-.legend span::before {
-    content:"";
-    display:inline-block;
-    width:13px;
-    height:13px;
-    margin-right:5px;
-    vertical-align:-2px;
-    border:1px solid #aaa;
+.tool-card:hover {
+    transform:
+        translateY(-3px);
+
+    border-color:
+        #91bfe0;
+
+    box-shadow:
+        var(--shadow-hover);
 }
 
-.legend-parity::before { background:#fde7e9; }
-.legend-ssm::before    { background:#fff4ce; }
-.legend-data::before   { background:#e8f3ff; }
-.legend-sdi::before    { background:#e9f7e9; }
-.legend-label::before  { background:#f2e9ff; }
+.tool-accent {
+    height:5px;
 
-table {
-    width:100%;
-    border-collapse:collapse;
+    background:
+        linear-gradient(
+            90deg,
+            #0078d4,
+            #4ba3e3
+        );
 }
 
-th,td {
-    text-align:left;
-    padding:9px;
-    border-bottom:1px solid #ddd;
+.tool-body {
+    display:flex;
+
+    flex:1;
+
+    flex-direction:column;
+
+    padding:20px;
 }
 
-th {
-    background:var(--light);
-    font-size:13px;
-}
+.tool-type {
+    margin-bottom:9px;
 
-.mono {
-    font-family:Consolas,monospace;
-}
-
-.result-large {
-    font-size:26px;
-    font-weight:700;
     color:var(--blue-dark);
+
+    font-size:11px;
+    font-weight:700;
+
+    letter-spacing:.5px;
+
+    text-transform:uppercase;
 }
 
-.note {
-    color:#666;
-    font-size:12px;
-    margin-top:8px;
+.tool-card h3 {
+    margin:
+        0
+        0
+        9px;
+
+    color:#17365d;
+
+    font-size:19px;
 }
 
-.good {
-    color:var(--green);
-    font-weight:600;
+.tool-description {
+    margin:0;
+
+    color:var(--muted);
+
+    font-size:14px;
+    line-height:1.55;
 }
 
-.bad {
-    color:var(--red);
-    font-weight:600;
+.feature-list {
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:6px;
+
+    margin:
+        15px
+        0
+        0;
+
+    padding:0;
+
+    list-style:none;
 }
 
-.error {
-    background:#fde7e9;
-    border:1px solid #d13438;
-    color:#a4262c;
-    padding:10px;
-    border-radius:5px;
-    margin-top:10px;
-    display:none;
+.feature-list li {
+    padding:
+        4px
+        8px;
+
+    color:#44515d;
+
+    background:#f3f6f8;
+
+    border:
+        1px solid
+        #dce2e7;
+
+    border-radius:4px;
+
+    font-size:11px;
 }
 
-.discrete-grid {
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(90px,1fr));
-    gap:7px;
+.open-tool {
+    display:flex;
+
+    align-items:center;
+
+    gap:6px;
+
+    margin-top:auto;
+
+    padding-top:18px;
+
+    color:var(--blue);
+
+    font-size:13px;
+    font-weight:700;
 }
 
-.discrete {
-    border:1px solid #ccc;
-    border-radius:5px;
-    text-align:center;
-    padding:7px;
+.open-tool::after {
+    content:"→";
+
+    font-size:16px;
+
+    transition:
+        transform .12s ease;
 }
 
-.discrete.on {
-    background:#dff6dd;
-    border-color:#7fba73;
+.tool-card:hover
+.open-tool::after {
+    transform:
+        translateX(4px);
 }
 
-.discrete.off {
-    background:#f5f5f5;
+
+/* =========================================================
+   TOOL CARD ICON
+========================================================= */
+
+.tool-icon {
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    width:46px;
+    height:46px;
+
+    margin-bottom:15px;
+
+    color:var(--blue-dark);
+
+    background:
+        var(--blue-light);
+
+    border:
+        1px solid
+        #b9d9ef;
+
+    border-radius:8px;
+
+    font-family:
+        Consolas,
+        monospace;
+
+    font-size:14px;
+    font-weight:800;
 }
+
+
+/* =========================================================
+   FUTURE TOOLS
+========================================================= */
+
+.future-section {
+    margin-top:40px;
+}
+
+.future-card {
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+    padding:20px;
+
+    color:#65717c;
+
+    background:
+        rgba(255,255,255,.5);
+
+    border:
+        1px dashed
+        #aeb8c1;
+
+    border-radius:10px;
+}
+
+.future-icon {
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    flex:none;
+
+    width:44px;
+    height:44px;
+
+    color:#697681;
+
+    background:#edf0f2;
+
+    border-radius:8px;
+
+    font-size:22px;
+}
+
+.future-card h3 {
+    margin:
+        0
+        0
+        3px;
+
+    color:#56636f;
+
+    font-size:16px;
+}
+
+.future-card p {
+    margin:0;
+
+    font-size:13px;
+
+    line-height:1.45;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
 
 footer {
-    color:#666;
+    padding:
+        22px
+        20px
+        32px;
+
+    color:#727d87;
+
     text-align:center;
+
     font-size:12px;
-    padding:10px;
 }
 
-@media(max-width:700px) {
-    .word-row {
-        grid-template-columns:1fr;
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:800px) {
+
+    .intro {
+        grid-template-columns:
+            1fr;
     }
 
-    .mode-buttons {
+    .section-heading {
+        align-items:flex-start;
+
         flex-direction:column;
     }
 
-    .mode-button {
-        width:100%;
+}
+
+
+@media(max-width:600px) {
+
+    header {
+        padding:
+            27px
+            20px;
     }
+
+    main {
+        padding:
+            0
+            14px
+            40px;
+    }
+
+    .nav-inner {
+        overflow-x:auto;
+    }
+
+    .tool-grid {
+        grid-template-columns:
+            1fr;
+    }
+
 }
 </style>
 </head>
 
+
 <body>
 
+
+<!-- ======================================================
+     HEADER
+====================================================== -->
+
 <header>
-<h1>ARINC 429 Encoder / Decoder</h1>
-<p>Decode, construct, and manually edit 32-bit ARINC 429 words</p>
+
+<div class="header-inner">
+
+<div class="site-category">
+Flight Test Instrumentation
+</div>
+
+<h1>
+FTI Engineering Tools
+</h1>
+
+<p>
+Browser-based engineering utilities for flight test
+instrumentation, data acquisition, avionics data, and
+measurement analysis.
+</p>
+
+</div>
+
 </header>
+
+
+<!-- ======================================================
+     NAVIGATION
+====================================================== -->
+
+<nav>
+
+<div class="nav-inner">
+
+<a
+    class="nav-link"
+    href="#arinc429">
+
+ARINC 429
+
+</a>
+
+
+<a
+    class="nav-link"
+    href="#future">
+
+Future Tools
+
+</a>
+
+</div>
+
+</nav>
+
+
+<!-- ======================================================
+     MAIN
+====================================================== -->
 
 <main>
 
-<!-- ======================================================
-     INPUT
-====================================================== -->
 
-<div class="card">
+<!-- INTRO -->
 
-<h2>Input</h2>
+<section class="intro">
 
-<div class="mode-buttons">
 
-<button
-    id="completeModeButton"
-    class="mode-button active"
-    onclick="setInputMode('complete')">
-Complete 32-Bit Word
-</button>
+<div class="intro-card">
 
-<button
-    id="fieldsModeButton"
-    class="mode-button"
-    onclick="setInputMode('fields')">
-Individual Fields
-</button>
+<h2>
+Engineering Tools
+</h2>
 
-</div>
-
-
-<!-- COMPLETE WORD -->
-
-<div id="completeMode" class="input-mode active">
-
-<div class="word-row">
-
-<input
-    id="wordInput"
-    class="word-input"
-    value="E13880C1"
-    placeholder="Example: E13880C1">
-
-<button onclick="decodeFullWord()">
-Decode Word
-</button>
-
-</div>
-
-<div class="grid" style="margin-top:14px;">
-
-<div class="field">
-
-<label>Input Format</label>
-
-<select id="inputFormat">
-<option value="hex">Hexadecimal</option>
-<option value="binary">Binary</option>
-</select>
-
-</div>
-
-<div class="field">
-
-<label>Label Representation</label>
-
-<select id="labelMode">
-<option value="bus">
-As transmitted on ARINC bus
-</option>
-
-<option value="reversed">
-Label already reversed by interface
-</option>
-</select>
-
-</div>
-
-</div>
-
-</div>
-
-
-<!-- INDIVIDUAL FIELDS -->
-
-<div id="fieldsMode" class="input-mode">
-
-<div class="grid">
-
-<div class="field">
-<label>Label</label>
-<input id="fieldLabel" value="203" maxlength="3">
-<div class="sub">Octal, 000–377</div>
-</div>
-
-<div class="field">
-<label>SDI</label>
-<input id="fieldSDI" value="00" maxlength="2">
-<div class="sub">Binary, 00–11</div>
-</div>
-
-<div class="field">
-<label>Data</label>
-<input id="fieldData" value="04E20">
-<div class="sub">19-bit data field, hexadecimal</div>
-</div>
-
-<div class="field">
-<label>SSM</label>
-<input id="fieldSSM" value="11" maxlength="2">
-<div class="sub">Binary, 00–11</div>
-</div>
-
-<div class="field">
-
-<label>Parity</label>
-
-<select id="fieldParity">
-<option value="auto">Auto Odd Parity</option>
-<option value="0">0</option>
-<option value="1">1</option>
-</select>
-
-<div class="sub">
-Bit 32
-</div>
-
-</div>
-
-</div>
-
-<button
-    style="margin-top:14px;max-width:230px;"
-    onclick="buildWord()">
-Build ARINC Word
-</button>
-
-</div>
-
-<div id="error" class="error"></div>
-
-</div>
-
-
-<!-- ======================================================
-     COMPLETE GENERATED WORD
-====================================================== -->
-
-<div class="card">
-
-<h2>ARINC Word</h2>
-
-<div class="summary">
-
-<div class="summary-box generated">
-<div class="name">Hexadecimal</div>
-<div class="value" id="hexWord">--</div>
-</div>
-
-<div class="summary-box generated">
-
-<div class="name">Binary, Bit 32 → Bit 1</div>
-
-<div
-    class="value"
-    id="binaryWord"
-    style="font-size:13px;word-break:break-all;">
---
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-
-<!-- ======================================================
-     DECODED FIELDS
-====================================================== -->
-
-<div class="card">
-
-<h2>Decoded Fields</h2>
-
-<div class="summary">
-
-<div class="summary-box">
-<div class="name">Label</div>
-<div class="value" id="labelOutput">--</div>
-</div>
-
-<div class="summary-box">
-<div class="name">Label Hex</div>
-<div class="value" id="labelHex">--</div>
-</div>
-
-<div class="summary-box">
-<div class="name">SDI</div>
-<div class="value" id="sdiOutput">--</div>
-</div>
-
-<div class="summary-box">
-<div class="name">Data 11–29</div>
-<div class="value" id="dataOutput">--</div>
-</div>
-
-<div class="summary-box">
-<div class="name">SSM</div>
-<div class="value" id="ssmOutput">--</div>
-</div>
-
-<div class="summary-box">
-<div class="name">Parity Bit</div>
-<div class="value" id="parityBitOutput">--</div>
-</div>
-
-<div class="summary-box">
-<div class="name">Parity Check</div>
-<div class="value" id="parityOutput">--</div>
-</div>
-
-</div>
-
-</div>
-
-
-<!-- ======================================================
-     CLICKABLE WORD MAP
-====================================================== -->
-
-<div class="card">
-
-<h2>Interactive 32-Bit Word Map</h2>
-
-<p class="note">
-Click any bit to toggle it between 0 and 1. All decoded fields
-and data interpretations update immediately.
+<p>
+A collection of lightweight engineering tools intended to
+support flight test instrumentation development, checkout,
+troubleshooting, and data interpretation. Tools run directly
+in the browser and are organized by engineering function.
 </p>
 
-<div class="bit-container">
-
-<div class="field-header">
-<div class="header-parity">PARITY</div>
-<div class="header-ssm">SSM</div>
-<div class="header-data">DATA</div>
-<div class="header-sdi">SDI</div>
-<div class="header-label">LABEL</div>
 </div>
 
-<div id="bits" class="bits"></div>
 
-</div>
+<div class="intro-card tool-count">
 
-<div class="legend">
+<strong>
+2
+</strong>
 
-<span class="legend-parity">Parity - Bit 32</span>
-<span class="legend-ssm">SSM - Bits 31–30</span>
-<span class="legend-data">Data - Bits 29–11</span>
-<span class="legend-sdi">SDI - Bits 10–9</span>
-<span class="legend-label">Label - Bits 8–1</span>
+<span>
+Available Tools
+</span>
 
 </div>
 
-</div>
+
+</section>
 
 
 <!-- ======================================================
-     DATA DECODER
+     ARINC 429
 ====================================================== -->
 
-<div class="card">
+<section
+    id="arinc429"
+    class="tool-section">
 
-<h2>Data Decoder</h2>
+<div class="section-heading">
 
-<div class="tabs">
+<div>
 
-<button
-    class="tab active"
-    onclick="setTab('bnr',this)">
+<h2>
+ARINC 429 Tools
+</h2>
+
+<p>
+Utilities for constructing, decoding, inspecting, and
+understanding ARINC 429 data and its representation in
+flight test acquisition systems.
+</p>
+
+</div>
+
+
+<div class="section-tag">
+2 TOOLS
+</div>
+
+</div>
+
+
+<div class="tool-grid">
+
+
+<!-- ENCODER DECODER -->
+
+<a
+    class="tool-card"
+    href="ARINC 429 Encoder And Decoder.html">
+
+<div class="tool-accent"></div>
+
+
+<div class="tool-body">
+
+<div class="tool-icon">
+429
+</div>
+
+
+<div class="tool-type">
+ARINC 429
+</div>
+
+
+<h3>
+Encoder / Decoder
+</h3>
+
+
+<p class="tool-description">
+Build, decode, and manually inspect complete 32-bit ARINC
+429 words. Enter a complete word or construct one from its
+individual fields and inspect the result bit by bit.
+</p>
+
+
+<ul class="feature-list">
+
+<li>
+Word Builder
+</li>
+
+<li>
+Interactive Bits
+</li>
+
+<li>
 BNR
-</button>
+</li>
 
-<button
-    class="tab"
-    onclick="setTab('bcd',this)">
+<li>
 BCD
-</button>
+</li>
 
-<button
-    class="tab"
-    onclick="setTab('discrete',this)">
+<li>
 Discrete
-</button>
+</li>
 
-<button
-    class="tab"
-    onclick="setTab('raw',this)">
-Raw Bits
-</button>
+<li>
+Parity
+</li>
 
-</div>
+</ul>
 
 
-<!-- BNR -->
-
-<div id="bnr" class="panel active">
-
-<div class="grid">
-
-<div class="field">
-<label>Data MSB</label>
-<input
-    id="bnrMSB"
-    type="number"
-    min="11"
-    max="29"
-    value="29">
-</div>
-
-<div class="field">
-<label>Data LSB</label>
-<input
-    id="bnrLSB"
-    type="number"
-    min="11"
-    max="29"
-    value="11">
-</div>
-
-<div class="field">
-
-<label>Signed</label>
-
-<select id="bnrSigned">
-<option value="yes">Yes</option>
-<option value="no">No</option>
-</select>
-
-</div>
-
-<div class="field">
-
-<label>LSB Resolution</label>
-
-<input
-    id="bnrResolution"
-    type="number"
-    step="any"
-    value="1">
-
-</div>
-
-<div class="field">
-
-<label>Engineering Offset</label>
-
-<input
-    id="bnrOffset"
-    type="number"
-    step="any"
-    value="0">
-
-</div>
-
-<div class="field">
-
-<label>Units</label>
-
-<input
-    id="bnrUnits"
-    placeholder="ft, kt, deg, psi...">
-
+<div class="open-tool">
+Open Encoder / Decoder
 </div>
 
 </div>
 
-<button
-    style="margin-top:14px;max-width:220px;"
-    onclick="decodeBNR()">
-Decode BNR
-</button>
+</a>
 
-<div style="margin-top:18px">
 
-<div class="note">
-Engineering Value
-</div>
+<!-- CONVERSION MAP -->
 
-<div
-    id="bnrResult"
-    class="result-large">
---
-</div>
+<a
+    class="tool-card"
+    href="ARINC 429 Data Conversion Map.html">
 
-</div>
+<div class="tool-accent"></div>
 
-<table style="margin-top:15px;">
 
-<tr>
-<th>Raw Integer</th>
-<td id="bnrRaw">--</td>
-</tr>
+<div class="tool-body">
 
-<tr>
-<th>Bit Range</th>
-<td id="bnrBits">--</td>
-</tr>
-
-<tr>
-<th>Binary</th>
-<td
-    id="bnrBinary"
-    class="mono">
---
-</td>
-</tr>
-
-</table>
-
+<div class="tool-icon">
+A→D
 </div>
 
 
-<!-- BCD -->
+<div class="tool-type">
+ARINC 429
+</div>
 
-<div id="bcd" class="panel">
 
-<p>
-Standard ARINC 429 BCD digit interpretation.
+<h3>
+Data Conversion Map
+</h3>
+
+
+<p class="tool-description">
+Visualize how the individual bits of an ARINC 429 word map
+into TTC and ACRA flight test acquisition representations.
+Toggle bits directly and trace mapped data graphically.
 </p>
 
-<button
-    style="max-width:220px;"
-    onclick="decodeBCD()">
-Decode BCD
-</button>
 
-<div style="margin-top:18px">
+<ul class="feature-list">
 
-<div class="note">
-BCD Value
-</div>
+<li>
+TTC Mapping
+</li>
 
-<div
-    id="bcdResult"
-    class="result-large">
---
-</div>
+<li>
+ACRA Mapping
+</li>
 
-</div>
+<li>
+Interactive Bits
+</li>
 
-<table style="margin-top:15px;">
+<li>
+Generated Values
+</li>
 
-<thead>
-<tr>
-<th>Digit</th>
-<th>Bits</th>
-<th>Binary</th>
-<th>Decimal</th>
-</tr>
-</thead>
+<li>
+Mapping Reference
+</li>
 
-<tbody id="bcdTable"></tbody>
-
-</table>
-
-</div>
+</ul>
 
 
-<!-- DISCRETES -->
-
-<div id="discrete" class="panel">
-
-<p>
-Individual state of ARINC 429 data bits 11 through 29.
-</p>
-
-<div
-    id="discreteGrid"
-    class="discrete-grid">
+<div class="open-tool">
+Open Conversion Map
 </div>
 
 </div>
 
+</a>
 
-<!-- RAW -->
-
-<div id="raw" class="panel">
-
-<div class="grid">
-
-<div class="field">
-
-<label>MSB</label>
-
-<input
-    id="rawMSB"
-    type="number"
-    min="1"
-    max="32"
-    value="29">
 
 </div>
 
-<div class="field">
-
-<label>LSB</label>
-
-<input
-    id="rawLSB"
-    type="number"
-    min="1"
-    max="32"
-    value="11">
-
-</div>
-
-</div>
-
-<button
-    style="margin-top:14px;max-width:220px;"
-    onclick="decodeRaw()">
-Extract Bits
-</button>
-
-<table style="margin-top:15px;">
-
-<tr>
-<th>Binary</th>
-<td
-    id="rawBinary"
-    class="mono">
---
-</td>
-</tr>
-
-<tr>
-<th>Hex</th>
-<td
-    id="rawHex"
-    class="mono">
---
-</td>
-</tr>
-
-<tr>
-<th>Unsigned Decimal</th>
-<td id="rawDecimal">--</td>
-</tr>
-
-</table>
-
-</div>
-
-</div>
+</section>
 
 
 <!-- ======================================================
-     SSM REFERENCE
+     FUTURE TOOLS
 ====================================================== -->
 
-<div class="card">
+<section
+    id="future"
+    class="future-section">
 
-<h2>SSM Reference</h2>
+<div class="section-heading">
 
-<table>
+<div>
 
-<thead>
-<tr>
-<th>SSM</th>
-<th>BNR</th>
-<th>Discrete</th>
-</tr>
-</thead>
+<h2>
+Additional FTI Tools
+</h2>
 
-<tbody>
-
-<tr>
-<td class="mono">00</td>
-<td>Failure Warning</td>
-<td>Verified Data / Normal</td>
-</tr>
-
-<tr>
-<td class="mono">01</td>
-<td>No Computed Data</td>
-<td>No Computed Data</td>
-</tr>
-
-<tr>
-<td class="mono">10</td>
-<td>Functional Test</td>
-<td>Functional Test</td>
-</tr>
-
-<tr>
-<td class="mono">11</td>
-<td>Normal Operation</td>
-<td>Failure Warning</td>
-</tr>
-
-</tbody>
-
-</table>
+<p>
+Additional engineering utilities can be added here as the
+tool library expands.
+</p>
 
 </div>
+
+</div>
+
+
+<div class="future-card">
+
+<div class="future-icon">
++
+</div>
+
+
+<div>
+
+<h3>
+More tools can be added without changing the site structure
+</h3>
+
+<p>
+Future sections can be organized by areas such as data
+acquisition, instrumentation, signal analysis, measurement
+uncertainty, telemetry, and other FTI engineering functions.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
 
 </main>
 
+
 <footer>
-ARINC 429 Engineering Encoder / Decoder
+
+Flight Test Instrumentation Engineering Tools
+
 </footer>
 
-
-<script>
-
-let currentWord = 0;
-
-
-/* =========================================================
-   BIT FUNCTIONS
-========================================================= */
-
-function reverse8(x) {
-
-    let r = 0;
-
-    for(let i = 0; i < 8; i++) {
-
-        r =
-            (r << 1) |
-            ((x >> i) & 1);
-    }
-
-    return r;
-}
-
-
-function getBit(bitNumber) {
-
-    return (
-        currentWord >>>
-        (bitNumber - 1)
-    ) & 1;
-}
-
-
-function extractBits(msb, lsb) {
-
-    let value = 0;
-
-    for(let bit = lsb; bit <= msb; bit++) {
-
-        const b = getBit(bit);
-
-        value +=
-            b *
-            Math.pow(
-                2,
-                bit - lsb
-            );
-    }
-
-    return value;
-}
-
-
-function binaryRange(msb, lsb) {
-
-    let output = "";
-
-    for(let bit = msb; bit >= lsb; bit--) {
-
-        output += getBit(bit);
-    }
-
-    return output;
-}
-
-
-/* =========================================================
-   INPUT MODE
-========================================================= */
-
-function setInputMode(mode) {
-
-    document
-        .querySelectorAll(".input-mode")
-        .forEach(
-            x => x.classList.remove("active")
-        );
-
-    document
-        .querySelectorAll(".mode-button")
-        .forEach(
-            x => x.classList.remove("active")
-        );
-
-
-    if(mode === "complete") {
-
-        document
-            .getElementById("completeMode")
-            .classList.add("active");
-
-        document
-            .getElementById("completeModeButton")
-            .classList.add("active");
-
-    } else {
-
-        document
-            .getElementById("fieldsMode")
-            .classList.add("active");
-
-        document
-            .getElementById("fieldsModeButton")
-            .classList.add("active");
-    }
-}
-
-
-/* =========================================================
-   COMPLETE WORD INPUT
-========================================================= */
-
-function decodeFullWord() {
-
-    hideError();
-
-    let input =
-        document
-            .getElementById("wordInput")
-            .value
-            .trim()
-            .replace(/\s/g,"")
-            .replace(/_/g,"");
-
-
-    const format =
-        document
-            .getElementById("inputFormat")
-            .value;
-
-
-    if(format === "hex") {
-
-        input =
-            input.replace(/^0x/i,"");
-
-        if(
-            !/^[0-9a-fA-F]{1,8}$/
-            .test(input)
-        ) {
-
-            showError(
-                "Enter up to eight hexadecimal digits."
-            );
-
-            return;
-        }
-
-
-        currentWord =
-            parseInt(input,16) >>> 0;
-
-    } else {
-
-        input =
-            input.replace(/^0b/i,"");
-
-        if(
-            !/^[01]{1,32}$/
-            .test(input)
-        ) {
-
-            showError(
-                "Enter up to 32 binary digits."
-            );
-
-            return;
-        }
-
-
-        currentWord =
-            parseInt(input,2) >>> 0;
-    }
-
-
-    updateDisplay();
-}
-
-
-/* =========================================================
-   BUILD WORD FROM FIELDS
-========================================================= */
-
-function buildWord() {
-
-    hideError();
-
-
-    const labelText =
-        document
-            .getElementById("fieldLabel")
-            .value
-            .trim();
-
-
-    const sdiText =
-        document
-            .getElementById("fieldSDI")
-            .value
-            .trim();
-
-
-    let dataText =
-        document
-            .getElementById("fieldData")
-            .value
-            .trim()
-            .replace(/^0x/i,"");
-
-
-    const ssmText =
-        document
-            .getElementById("fieldSSM")
-            .value
-            .trim();
-
-
-    const paritySetting =
-        document
-            .getElementById("fieldParity")
-            .value;
-
-
-    /* LABEL */
-
-    if(
-        !/^[0-7]{1,3}$/
-        .test(labelText)
-    ) {
-
-        showError(
-            "Label must be octal, from 000 through 377."
-        );
-
-        return;
-    }
-
-
-    const label =
-        parseInt(labelText,8);
-
-
-    if(label > 255) {
-
-        showError(
-            "Label must be between 000 and 377 octal."
-        );
-
-        return;
-    }
-
-
-    /* SDI */
-
-    if(
-        !/^[01]{2}$/
-        .test(sdiText)
-    ) {
-
-        showError(
-            "SDI must be 00, 01, 10, or 11."
-        );
-
-        return;
-    }
-
-
-    const sdi =
-        parseInt(sdiText,2);
-
-
-    /* DATA */
-
-    if(
-        !/^[0-9a-fA-F]{1,5}$/
-        .test(dataText)
-    ) {
-
-        showError(
-            "Data must be a hexadecimal value representing bits 11 through 29."
-        );
-
-        return;
-    }
-
-
-    const data =
-        parseInt(dataText,16);
-
-
-    if(data > 0x7FFFF) {
-
-        showError(
-            "The 19-bit ARINC data field cannot exceed 0x7FFFF."
-        );
-
-        return;
-    }
-
-
-    /* SSM */
-
-    if(
-        !/^[01]{2}$/
-        .test(ssmText)
-    ) {
-
-        showError(
-            "SSM must be 00, 01, 10, or 11."
-        );
-
-        return;
-    }
-
-
-    const ssm =
-        parseInt(ssmText,2);
-
-
-    /*
-        Convert logical ARINC label into
-        its transmitted bit representation.
-    */
-
-    const wireLabel =
-        reverse8(label);
-
-
-    /*
-        Construct bits 1 through 31.
-    */
-
-    let word = 0;
-
-
-    word |= wireLabel;
-
-    word |=
-        (sdi << 8);
-
-    word |=
-        (data << 10);
-
-    word |=
-        (ssm << 29);
-
-
-    /* PARITY */
-
-    let parity;
-
-
-    if(paritySetting === "auto") {
-
-        let ones = 0;
-
-
-        for(let bit = 0; bit < 31; bit++) {
-
-            if(
-                (word >>> bit) & 1
-            ) {
-                ones++;
-            }
-        }
-
-
-        /*
-            Force total word to odd parity.
-        */
-
-        parity =
-            (ones % 2 === 0)
-            ? 1
-            : 0;
-
-    } else {
-
-        parity =
-            parseInt(
-                paritySetting,
-                10
-            );
-    }
-
-
-    if(parity === 1) {
-
-        word =
-            (
-                word |
-                0x80000000
-            ) >>> 0;
-    }
-
-
-    currentWord =
-        word >>> 0;
-
-
-    /*
-        Complete-word input stays synchronized.
-    */
-
-    document
-        .getElementById("wordInput")
-        .value =
-            currentWord
-                .toString(16)
-                .toUpperCase()
-                .padStart(8,"0");
-
-
-    document
-        .getElementById("inputFormat")
-        .value = "hex";
-
-
-    document
-        .getElementById("labelMode")
-        .value = "bus";
-
-
-    updateDisplay();
-}
-
-
-/* =========================================================
-   UPDATE EVERYTHING
-========================================================= */
-
-function updateDisplay() {
-
-    const hex =
-        currentWord
-            .toString(16)
-            .toUpperCase()
-            .padStart(8,"0");
-
-
-    const binary =
-        currentWord
-            .toString(2)
-            .padStart(32,"0");
-
-
-    document
-        .getElementById("hexWord")
-        .textContent =
-            "0x" + hex;
-
-
-    document
-        .getElementById("binaryWord")
-        .textContent =
-            binary
-                .match(/.{1,4}/g)
-                .join(" ");
-
-
-    /* LABEL */
-
-    const rawLabel =
-        currentWord & 0xFF;
-
-
-    const labelMode =
-        document
-            .getElementById("labelMode")
-            .value;
-
-
-    let label;
-
-
-    if(labelMode === "bus") {
-
-        label =
-            reverse8(rawLabel);
-
-    } else {
-
-        label =
-            rawLabel;
-    }
-
-
-    document
-        .getElementById("labelOutput")
-        .textContent =
-            label
-                .toString(8)
-                .padStart(3,"0")
-            + " oct";
-
-
-    document
-        .getElementById("labelHex")
-        .textContent =
-            "0x" +
-            label
-                .toString(16)
-                .toUpperCase()
-                .padStart(2,"0");
-
-
-    /* SDI */
-
-    const sdi =
-        extractBits(10,9);
-
-
-    document
-        .getElementById("sdiOutput")
-        .textContent =
-            sdi
-                .toString(2)
-                .padStart(2,"0");
-
-
-    /* DATA */
-
-    const data =
-        extractBits(29,11);
-
-
-    document
-        .getElementById("dataOutput")
-        .textContent =
-            "0x" +
-            data
-                .toString(16)
-                .toUpperCase()
-                .padStart(5,"0");
-
-
-    /* SSM */
-
-    const ssm =
-        extractBits(31,30);
-
-
-    document
-        .getElementById("ssmOutput")
-        .textContent =
-            ssm
-                .toString(2)
-                .padStart(2,"0");
-
-
-    /* PARITY BIT */
-
-    const parityBit =
-        getBit(32);
-
-
-    document
-        .getElementById("parityBitOutput")
-        .textContent =
-            parityBit;
-
-
-    /* PARITY VALIDATION */
-
-    let ones = 0;
-
-
-    for(let bit = 1; bit <= 32; bit++) {
-
-        ones +=
-            getBit(bit);
-    }
-
-
-    const validParity =
-        ones % 2 === 1;
-
-
-    const parityOutput =
-        document
-            .getElementById("parityOutput");
-
-
-    parityOutput.textContent =
-        validParity
-        ? "Odd / Valid ✓"
-        : "Invalid ✗";
-
-
-    parityOutput.className =
-        "value " +
-        (
-            validParity
-            ? "good"
-            : "bad"
-        );
-
-
-    /*
-        Keep editable field inputs synchronized
-        with the word.
-
-        Parity changes to manual representation
-        because the current word may intentionally
-        contain invalid parity.
-    */
-
-    document
-        .getElementById("fieldLabel")
-        .value =
-            label
-                .toString(8)
-                .padStart(3,"0");
-
-
-    document
-        .getElementById("fieldSDI")
-        .value =
-            sdi
-                .toString(2)
-                .padStart(2,"0");
-
-
-    document
-        .getElementById("fieldData")
-        .value =
-            data
-                .toString(16)
-                .toUpperCase()
-                .padStart(5,"0");
-
-
-    document
-        .getElementById("fieldSSM")
-        .value =
-            ssm
-                .toString(2)
-                .padStart(2,"0");
-
-
-    /*
-        Complete-word box is also synchronized
-        whenever the map changes.
-    */
-
-    document
-        .getElementById("wordInput")
-        .value =
-            hex;
-
-
-    /*
-        Refresh all dependent displays.
-    */
-
-    drawBits();
-
-    drawDiscretes();
-
-    decodeBNR();
-
-    decodeBCD();
-
-    decodeRaw();
-}
-
-
-/* =========================================================
-   CLICKABLE BIT MAP
-========================================================= */
-
-function drawBits() {
-
-    const container =
-        document.getElementById("bits");
-
-
-    container.innerHTML = "";
-
-
-    for(let bit = 32; bit >= 1; bit--) {
-
-        const div =
-            document.createElement("div");
-
-
-        let cls =
-            "bit ";
-
-
-        if(bit === 32) {
-
-            cls += "parity";
-
-        } else if(bit >= 30) {
-
-            cls += "ssm";
-
-        } else if(bit >= 11) {
-
-            cls += "data";
-
-        } else if(bit >= 9) {
-
-            cls += "sdi";
-
-        } else {
-
-            cls += "label";
-        }
-
-
-        if(getBit(bit) === 1) {
-
-            cls += " is-one";
-        }
-
-
-        div.className =
-            cls;
-
-
-        div.title =
-            "ARINC Bit " +
-            bit +
-            " — click to toggle";
-
-
-        div.innerHTML =
-            "<div class='bit-number'>" +
-            bit +
-            "</div>" +
-
-            "<div class='bit-value'>" +
-            getBit(bit) +
-            "</div>";
-
-
-        div.addEventListener(
-            "click",
-            function() {
-
-                toggleBit(bit);
-            }
-        );
-
-
-        container.appendChild(div);
-    }
-}
-
-
-/* =========================================================
-   TOGGLE INDIVIDUAL BIT
-========================================================= */
-
-function toggleBit(bitNumber) {
-
-    /*
-        ARINC bit numbering:
-        bit 1  -> numeric bit 0
-        bit 32 -> numeric bit 31
-    */
-
-    const mask =
-        (
-            Math.pow(
-                2,
-                bitNumber - 1
-            )
-        ) >>> 0;
-
-
-    /*
-        XOR toggles exactly one bit.
-    */
-
-    currentWord =
-        (
-            currentWord ^
-            mask
-        ) >>> 0;
-
-
-    /*
-        IMPORTANT:
-
-        Parity is intentionally NOT automatically
-        corrected here.
-
-        If a data bit is toggled, parity may become
-        invalid. This allows the application to be
-        used for troubleshooting and intentionally
-        malformed ARINC words.
-    */
-
-
-    document
-        .getElementById("inputFormat")
-        .value =
-            "hex";
-
-
-    updateDisplay();
-}
-
-
-/* =========================================================
-   BNR DECODER
-========================================================= */
-
-function decodeBNR() {
-
-    const msb =
-        parseInt(
-            document
-                .getElementById("bnrMSB")
-                .value
-        );
-
-
-    const lsb =
-        parseInt(
-            document
-                .getElementById("bnrLSB")
-                .value
-        );
-
-
-    if(
-        msb < lsb ||
-        lsb < 11 ||
-        msb > 29
-    ) {
-
-        document
-            .getElementById("bnrResult")
-            .textContent =
-                "Invalid bit range";
-
-        return;
-    }
-
-
-    const width =
-        msb - lsb + 1;
-
-
-    const raw =
-        extractBits(
-            msb,
-            lsb
-        );
-
-
-    const signed =
-        document
-            .getElementById("bnrSigned")
-            .value === "yes";
-
-
-    let integer =
-        raw;
-
-
-    if(signed) {
-
-        const signThreshold =
-            Math.pow(
-                2,
-                width - 1
-            );
-
-
-        if(raw >= signThreshold) {
-
-            integer =
-                raw -
-                Math.pow(
-                    2,
-                    width
-                );
-        }
-    }
-
-
-    const resolution =
-        parseFloat(
-            document
-                .getElementById("bnrResolution")
-                .value
-        ) || 0;
-
-
-    const offset =
-        parseFloat(
-            document
-                .getElementById("bnrOffset")
-                .value
-        ) || 0;
-
-
-    const units =
-        document
-            .getElementById("bnrUnits")
-            .value;
-
-
-    const engineering =
-        integer *
-        resolution +
-        offset;
-
-
-    document
-        .getElementById("bnrResult")
-        .textContent =
-            engineering
-                .toLocaleString(
-                    undefined,
-                    {
-                        maximumFractionDigits:12
-                    }
-                )
-            +
-            (
-                units
-                ? " " + units
-                : ""
-            );
-
-
-    document
-        .getElementById("bnrRaw")
-        .textContent =
-            integer;
-
-
-    document
-        .getElementById("bnrBits")
-        .textContent =
-            msb +
-            "–" +
-            lsb;
-
-
-    document
-        .getElementById("bnrBinary")
-        .textContent =
-            binaryRange(
-                msb,
-                lsb
-            );
-}
-
-
-/* =========================================================
-   BCD DECODER
-========================================================= */
-
-function decodeBCD() {
-
-    const definitions = [
-
-        {
-            name:"D1",
-            msb:29,
-            lsb:27
-        },
-
-        {
-            name:"D2",
-            msb:26,
-            lsb:23
-        },
-
-        {
-            name:"D3",
-            msb:22,
-            lsb:19
-        },
-
-        {
-            name:"D4",
-            msb:18,
-            lsb:15
-        },
-
-        {
-            name:"D5",
-            msb:14,
-            lsb:11
-        }
-
-    ];
-
-
-    let number = "";
-
-    let valid = true;
-
-
-    const body =
-        document
-            .getElementById("bcdTable");
-
-
-    body.innerHTML = "";
-
-
-    definitions.forEach(
-        d => {
-
-            const val =
-                extractBits(
-                    d.msb,
-                    d.lsb
-                );
-
-
-            if(val > 9) {
-
-                valid = false;
-            }
-
-
-            number +=
-                val.toString();
-
-
-            const row =
-                document.createElement("tr");
-
-
-            row.innerHTML =
-
-                "<td>" +
-                d.name +
-                "</td>" +
-
-                "<td>" +
-                d.msb +
-                "–" +
-                d.lsb +
-                "</td>" +
-
-                "<td class='mono'>" +
-                binaryRange(
-                    d.msb,
-                    d.lsb
-                ) +
-                "</td>" +
-
-                "<td>" +
-                val +
-                (
-                    val > 9
-                    ? " ⚠"
-                    : ""
-                ) +
-                "</td>";
-
-
-            body.appendChild(row);
-        }
-    );
-
-
-    document
-        .getElementById("bcdResult")
-        .textContent =
-            valid
-            ? number
-            : number +
-              " (invalid BCD digit)";
-}
-
-
-/* =========================================================
-   DISCRETE VIEW
-========================================================= */
-
-function drawDiscretes() {
-
-    const container =
-        document
-            .getElementById("discreteGrid");
-
-
-    container.innerHTML = "";
-
-
-    for(let bit = 29; bit >= 11; bit--) {
-
-        const state =
-            getBit(bit);
-
-
-        const div =
-            document.createElement("div");
-
-
-        div.className =
-            "discrete " +
-            (
-                state
-                ? "on"
-                : "off"
-            );
-
-
-        div.innerHTML =
-            "<strong>Bit " +
-            bit +
-            "</strong><br>" +
-            state;
-
-
-        /*
-            These discrete boxes can also toggle
-            their corresponding data bit.
-        */
-
-        div.style.cursor =
-            "pointer";
-
-
-        div.title =
-            "Click to toggle ARINC bit " +
-            bit;
-
-
-        div.addEventListener(
-            "click",
-            function() {
-
-                toggleBit(bit);
-            }
-        );
-
-
-        container.appendChild(div);
-    }
-}
-
-
-/* =========================================================
-   RAW BIT EXTRACTION
-========================================================= */
-
-function decodeRaw() {
-
-    const msb =
-        parseInt(
-            document
-                .getElementById("rawMSB")
-                .value
-        );
-
-
-    const lsb =
-        parseInt(
-            document
-                .getElementById("rawLSB")
-                .value
-        );
-
-
-    if(
-        msb < lsb ||
-        msb > 32 ||
-        lsb < 1
-    ) {
-
-        document
-            .getElementById("rawBinary")
-            .textContent =
-                "Invalid range";
-
-        return;
-    }
-
-
-    const value =
-        extractBits(
-            msb,
-            lsb
-        );
-
-
-    document
-        .getElementById("rawBinary")
-        .textContent =
-            binaryRange(
-                msb,
-                lsb
-            );
-
-
-    document
-        .getElementById("rawHex")
-        .textContent =
-            "0x" +
-            value
-                .toString(16)
-                .toUpperCase();
-
-
-    document
-        .getElementById("rawDecimal")
-        .textContent =
-            value;
-}
-
-
-/* =========================================================
-   DATA DECODER TABS
-========================================================= */
-
-function setTab(id, button) {
-
-    document
-        .querySelectorAll(".panel")
-        .forEach(
-            panel =>
-                panel.classList.remove("active")
-        );
-
-
-    document
-        .querySelectorAll(".tab")
-        .forEach(
-            tab =>
-                tab.classList.remove("active")
-        );
-
-
-    document
-        .getElementById(id)
-        .classList.add("active");
-
-
-    button
-        .classList
-        .add("active");
-}
-
-
-/* =========================================================
-   ERRORS
-========================================================= */
-
-function showError(message) {
-
-    const error =
-        document
-            .getElementById("error");
-
-
-    error.textContent =
-        message;
-
-
-    error.style.display =
-        "block";
-}
-
-
-function hideError() {
-
-    document
-        .getElementById("error")
-        .style
-        .display =
-            "none";
-}
-
-
-/* =========================================================
-   LIVE EVENT LISTENERS
-========================================================= */
-
-[
-    "bnrMSB",
-    "bnrLSB",
-    "bnrSigned",
-    "bnrResolution",
-    "bnrOffset",
-    "bnrUnits"
-
-].forEach(
-
-    id => {
-
-        document
-            .getElementById(id)
-            .addEventListener(
-                "input",
-                decodeBNR
-            );
-    }
-);
-
-
-document
-    .getElementById("rawMSB")
-    .addEventListener(
-        "input",
-        decodeRaw
-    );
-
-
-document
-    .getElementById("rawLSB")
-    .addEventListener(
-        "input",
-        decodeRaw
-    );
-
-
-document
-    .getElementById("labelMode")
-    .addEventListener(
-        "change",
-        updateDisplay
-    );
-
-
-document
-    .getElementById("wordInput")
-    .addEventListener(
-        "keydown",
-        function(e) {
-
-            if(e.key === "Enter") {
-
-                decodeFullWord();
-            }
-        }
-    );
-
-
-/* =========================================================
-   INITIALIZE
-========================================================= */
-
-decodeFullWord();
-
-</script>
 
 </body>
 </html>
