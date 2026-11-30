@@ -649,6 +649,60 @@ footer {
     }
 
 }
+
+/* =========================================================
+   SHARED FTI INTERNATIONAL ORANGE THEME
+========================================================= */
+:root{
+  --orange:#ff4f00;--orange-hover:#db4300;--orange-light:#ff6a1a;
+  --orange-soft:#fff1e9;--orange-wash:#fff8f4;--charcoal:#111820;
+  --charcoal-2:#1b2630;--bg:#f4f6f8;--card:#ffffff;--text:#202a33;
+  --muted:#66717c;--border:#d8dee4;--focus:rgba(255,79,0,.25);
+  --shadow:0 5px 18px rgba(17,24,32,.08);--shadow-hover:0 12px 28px rgba(17,24,32,.14);
+}
+body{background:var(--bg);color:var(--text)}
+header,.hero{background:linear-gradient(135deg,#111820 0%,#25313b 68%,#7a2c0b 100%);border-bottom:4px solid var(--orange)}
+header{padding:28px 30px}
+.header-inner,.topbar,.hero-inner,main,.page{max-width:1400px}
+.site-category,.eyebrow{color:#ffb28f}
+header p,.hero p{color:#e8edf1}
+h2,.card h2,.section h2,.section-heading h2,.tool-card h3,.card h3{color:var(--charcoal)}
+a{accent-color:var(--orange)}
+.card,.intro-card,.tool-card,.summary-box,.mapping-table-container,.quicknav{border-color:var(--border);box-shadow:var(--shadow)}
+.card{border-radius:12px}
+.tool-card,.card{transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.tool-card:hover,.card:hover{border-color:rgba(255,79,0,.55);box-shadow:var(--shadow-hover)}
+button,.primary-button,.card a.open{background:var(--orange);color:#fff}
+button:hover,.primary-button:hover,.card a.open:hover{background:var(--orange-hover)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+input:focus,select:focus{border-color:var(--orange);outline:2px solid var(--focus)}
+.mode-button,.tab{background:#e7eaed;color:#28323b}
+.mode-button.active,.tab.active{background:var(--orange);color:#fff}
+.generated,.output{border-color:var(--orange);background:var(--orange-wash)}
+.generated .value,.output strong,.result-large,.open-tool,.tool-type{color:var(--orange-hover)}
+.note{background:var(--orange-wash);border-left-color:var(--orange)}
+.tool-accent{background:linear-gradient(90deg,var(--orange),var(--orange-light))}
+.tool-icon,.icon{color:var(--orange-hover);background:var(--orange-soft);border-color:#ffc2a6}
+.section-tag{color:#a93600;background:var(--orange-soft);border-color:#ffc2a6}
+.nav-link:hover{color:var(--orange-hover);border-bottom-color:var(--orange)}
+.feature-list li{background:#f6f7f8;border-color:#dde2e6}
+thead th{background:var(--charcoal-2)}
+tbody tr:hover td{background:var(--orange-wash)}
+.mapping-row-selected td{background:#fff0e7!important;box-shadow:inset 0 2px var(--orange),inset 0 -2px var(--orange)}
+.bit.selected{outline-color:var(--orange)!important;box-shadow:0 0 8px rgba(255,79,0,.45)}
+.home-link{border-color:rgba(255,255,255,.38);background:rgba(255,255,255,.08)}
+.home-link:hover{background:var(--orange);border-color:var(--orange)}
+.quicknav a{color:#a93600;background:var(--orange-soft)}
+.group-label{background:linear-gradient(90deg,var(--charcoal),#56301f);border-left:5px solid var(--orange)}
+.notice{background:var(--orange-wash);border-color:#ffc9ae;border-left-color:var(--orange)}
+.favorite-btn.active{color:var(--orange);background:var(--orange-soft);border-color:#ffc2a6}
+@media(max-width:700px){header{padding:24px 18px}}
+
+
+.topbar-standard{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.brand-standard{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.04em}
+.brand-mark-standard{width:42px;height:42px;border:2px solid rgba(255,255,255,.65);border-radius:10px;display:grid;place-items:center;font-size:13px}
+
 </style>
 </head>
 <body>
@@ -656,7 +710,7 @@ footer {
      HEADER
 ====================================================== -->
 <header>
-<div class="header-inner">
+<div class="header-inner"><div class="topbar-standard"><div class="brand-standard"><span class="brand-mark-standard">FTI</span><span>Flight Test Instrumentation</span></div></div>
 <div class="site-category">
 Flight Test Instrumentation
 </div>
