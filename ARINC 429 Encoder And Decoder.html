@@ -435,14 +435,39 @@ tbody tr:hover td{background:var(--orange-wash)}
 
 .tool-topbar{max-width:1400px;margin:0 auto 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}
 .tool-brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:.04em}.tool-mark{width:40px;height:40px;border:2px solid rgba(255,255,255,.65);border-radius:10px;display:grid;place-items:center;font-size:13px}.tool-home{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);padding:8px 13px;border-radius:8px;background:rgba(255,255,255,.08)}.tool-home:hover{background:var(--orange);border-color:var(--orange)}
+
+/* =========================================================
+   STANDARD FTI HEADER
+========================================================= */
+.fti-header{color:#fff;background:linear-gradient(135deg,#111820 0%,#25313b 68%,#7a2c0b 100%);border-bottom:4px solid #ff4f00;padding:0!important}
+.fti-header .fti-header-inner{max-width:1400px;margin:0 auto;padding:18px 24px 28px}
+.fti-header .fti-topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.13)}
+.fti-header .fti-brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.04em}
+.fti-header .fti-mark{width:42px;height:42px;border:2px solid rgba(255,255,255,.65);border-radius:10px;display:grid;place-items:center;font-size:13px}
+.fti-header .fti-home{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.38);padding:8px 13px;border-radius:8px;background:rgba(255,255,255,.08);font-weight:600}
+.fti-header .fti-home:hover,.fti-header .fti-home:focus-visible{background:#ff4f00;border-color:#ff4f00;color:#fff}
+.fti-header .fti-hero{padding-top:22px}
+.fti-header .fti-eyebrow{margin:0 0 7px;color:#ffb28f;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.fti-header .fti-title{margin:0;font-size:clamp(1.8rem,3.4vw,2.65rem);line-height:1.1;letter-spacing:-.025em;color:#fff}
+.fti-header .fti-subtitle{max-width:900px;margin:9px 0 0;color:#e8edf1;font-size:1.02rem;line-height:1.5}
+@media(max-width:650px){.fti-header .fti-header-inner{padding:16px 16px 24px}.fti-header .fti-topbar{align-items:flex-start;flex-direction:column;gap:10px}.fti-header .fti-home{font-size:.86rem}}
 </style>
 </head>
 
 <body>
 
-<header><div class="tool-topbar"><div class="tool-brand"><span class="tool-mark">FTI</span><span>Flight Test Instrumentation</span></div><a class="tool-home" href="index.html">Back to FTI Tools</a></div>
-<h1>ARINC 429 Encoder / Decoder</h1>
-<p>Decode, construct, and manually edit 32-bit ARINC 429 words</p>
+<header class="fti-header">
+  <div class="fti-header-inner">
+    <div class="fti-topbar">
+      <div class="fti-brand"><span class="fti-mark">FTI</span><span>Flight Test Instrumentation</span></div>
+      <a class="fti-home" href="index.html">Back to FTI Tools</a>
+    </div>
+    <div class="fti-hero">
+      <div class="fti-eyebrow">ARINC 429</div>
+      <h1 class="fti-title">ARINC 429 Encoder / Decoder</h1>
+      <p class="fti-subtitle">Decode, construct, and manually edit 32-bit ARINC 429 words.</p>
+    </div>
+  </div>
 </header>
 
 <main>

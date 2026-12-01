@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Butterworth Filter Example | FTI Engineering Tools</title>
+<style>
+:root{
+  --orange:#FF4F00;--orange-hover:#DB4300;--orange-light:#FF6A1A;--orange-soft:#FFF1E9;--orange-wash:#FFF8F4;
+  --charcoal:#111820;--charcoal-2:#1B2630;--bg:#F4F6F8;--card:#FFFFFF;--text:#202A33;--muted:#66717C;
+  --border:#D8DEE4;--focus:rgba(255,79,0,.25);--green:#16835B;--amber:#B66A00;--red:#C93C37;--blue:#2878B5;
+  --shadow:0 3px 12px rgba(17,24,32,.07);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.45}
+header{color:#fff;background:linear-gradient(120deg,var(--charcoal) 0%,var(--charcoal-2) 72%,#54210F 100%);border-bottom:3px solid var(--orange)}
+.header-inner{max-width:1400px;margin:auto;padding:18px 24px 24px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.13)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:650;letter-spacing:.15px}.brand-mark{display:inline-grid;place-items:center;padding:5px 8px;background:var(--orange);border-radius:5px;font-weight:800;letter-spacing:.8px}
+.topbar a{color:#fff;text-decoration:none;font-weight:600;padding:7px 10px;border-radius:6px}.topbar a:hover,.topbar a:focus{background:rgba(255,255,255,.1);outline:none}
+.hero{padding-top:20px}.hero h1{font-size:clamp(1.7rem,3vw,2.45rem);line-height:1.1;margin:0 0 8px}.hero p{max-width:850px;margin:0;color:#D9E0E5;font-size:1.02rem}
+main{max-width:1400px;margin:auto;padding:22px 24px 34px}.card{background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);padding:20px;transition:box-shadow .16s ease,transform .16s ease}.card:hover{box-shadow:0 5px 17px rgba(17,24,32,.09)}
+.card h2{margin:0;font-size:1.15rem;color:var(--charcoal)}.card-subtitle{color:var(--muted);font-size:.88rem;margin:4px 0 0}.section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:16px}.eyebrow{text-transform:uppercase;letter-spacing:.08em;color:var(--orange-hover);font-weight:700;font-size:.72rem;margin-bottom:3px}
+.control-card{margin-bottom:20px}.controls-grid{display:grid;grid-template-columns:repeat(6,minmax(130px,1fr));gap:14px;align-items:end}.field label{display:block;font-size:.78rem;font-weight:700;color:#454F59;margin:0 0 6px}.field input,.field select{width:100%;height:40px;padding:8px 10px;border:1px solid #BCC5CD;border-radius:7px;background:#fff;color:var(--text);font:600 .9rem Consolas,"Courier New",monospace}.field select{font-family:"Segoe UI",Arial,sans-serif;font-weight:600}.field input:focus,.field select:focus{border-color:var(--orange);box-shadow:0 0 0 3px var(--focus);outline:none}.field input.invalid{border-color:var(--red);box-shadow:0 0 0 3px rgba(201,60,55,.16)}
+.button-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.btn{appearance:none;border:1px solid transparent;border-radius:7px;padding:9px 15px;font:700 .86rem "Segoe UI",Arial,sans-serif;cursor:pointer;transition:background .14s,transform .14s,box-shadow .14s}.btn:hover{transform:translateY(-1px)}.btn-primary{background:var(--orange);color:#fff}.btn-primary:hover{background:var(--orange-hover);box-shadow:0 3px 8px var(--focus)}.btn-secondary{background:#EEF1F3;color:var(--charcoal);border-color:#D5DCE1}.btn-secondary:hover{background:#E1E6EA}.btn-preset.active{background:var(--charcoal-2);color:#fff;border-color:var(--charcoal-2)}
+.presets{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.presets-label{font-size:.78rem;color:var(--muted);font-weight:700;margin-right:2px}.error-box{display:none;margin-top:14px;padding:10px 12px;background:#FFF0F0;border-left:4px solid var(--red);color:#842824;border-radius:4px;font-size:.87rem}.error-box.show{display:block}.note{background:var(--orange-wash);border-left:4px solid var(--orange);padding:11px 13px;border-radius:5px;font-size:.86rem;color:#3D464E;margin-top:15px}
+.metrics{display:grid;grid-template-columns:repeat(6,minmax(130px,1fr));gap:10px;margin-bottom:20px}.metric{background:#fff;border:1px solid var(--border);border-radius:9px;padding:12px 13px;min-height:76px}.metric-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.055em;color:var(--muted);font-weight:700}.metric-value{font-family:Consolas,"Courier New",monospace;font-size:1.12rem;font-weight:700;color:var(--charcoal);margin-top:4px}.metric.orange{border-top:3px solid var(--orange)}.metric.good{border-top:3px solid var(--green)}.metric.warn{border-top:3px solid var(--amber)}.metric.bad{border-top:3px solid var(--red)}
+.status-pill{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:5px 10px;font-size:.76rem;font-weight:750;white-space:nowrap}.status-pill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}.status-good{color:#126947;background:#E8F7F1}.status-warn{color:#895000;background:#FFF4DD}.status-bad{color:#9B2F2B;background:#FDEBEA}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.chart-card{min-width:0}.chart-title-row{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:10px}.chart-title-row h2{font-size:1.05rem}.chart-readout{font:700 .78rem Consolas,"Courier New",monospace;color:var(--orange-hover);background:var(--orange-soft);padding:5px 8px;border-radius:5px;white-space:nowrap}.canvas-wrap{position:relative;width:100%;height:320px;border:1px solid #E1E6EA;border-radius:8px;background:#FCFDFD;overflow:hidden}.canvas-wrap canvas{display:block;width:100%;height:100%}.chart-foot{font-size:.78rem;color:var(--muted);margin-top:8px;min-height:1.2em}.legend{display:flex;gap:15px;flex-wrap:wrap}.legend-item{display:flex;align-items:center;gap:6px}.swatch{width:15px;height:3px;border-radius:3px;background:var(--orange)}.swatch.blue{background:var(--blue)}.swatch.gray{background:#7A858E}.swatch.red{background:var(--red)}
+.table-card{margin-top:20px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.86rem}thead{background:var(--charcoal-2);color:#fff}th{text-align:left;padding:10px 12px;white-space:nowrap}td{padding:9px 12px;border-bottom:1px solid #E3E7EA}tbody tr:nth-child(even){background:#FAFBFC}tbody tr:hover{background:var(--orange-soft)}td.tech{font-family:Consolas,"Courier New",monospace}.flag{font-weight:750}.flag.good{color:var(--green)}.flag.warn{color:var(--amber)}.flag.bad{color:var(--red)}
+footer{border-top:1px solid var(--border);background:#ECEFF2;color:var(--muted);text-align:center;padding:18px 20px;font-size:.84rem}
+@media(max-width:1100px){.controls-grid,.metrics{grid-template-columns:repeat(3,minmax(130px,1fr))}}
+@media(max-width:820px){.charts{grid-template-columns:1fr}.canvas-wrap{height:300px}.section-head{flex-direction:column}.controls-grid,.metrics{grid-template-columns:repeat(2,minmax(130px,1fr))}}
+@media(max-width:540px){.header-inner,main{padding-left:15px;padding-right:15px}.topbar{align-items:flex-start;flex-direction:column;gap:10px}.controls-grid,.metrics{grid-template-columns:1fr}.card{padding:16px}.canvas-wrap{height:270px}.chart-title-row{flex-direction:column}.chart-readout{white-space:normal}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* =========================================================
+   STANDARD FTI HEADER
+========================================================= */
+.fti-header{color:#fff;background:linear-gradient(135deg,#111820 0%,#25313b 68%,#7a2c0b 100%);border-bottom:4px solid #ff4f00;padding:0!important}
+.fti-header .fti-header-inner{max-width:1400px;margin:0 auto;padding:18px 24px 28px}
+.fti-header .fti-topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.13)}
+.fti-header .fti-brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.04em}
+.fti-header .fti-mark{width:42px;height:42px;border:2px solid rgba(255,255,255,.65);border-radius:10px;display:grid;place-items:center;font-size:13px}
+.fti-header .fti-home{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.38);padding:8px 13px;border-radius:8px;background:rgba(255,255,255,.08);font-weight:600}
+.fti-header .fti-home:hover,.fti-header .fti-home:focus-visible{background:#ff4f00;border-color:#ff4f00;color:#fff}
+.fti-header .fti-hero{padding-top:22px}
+.fti-header .fti-eyebrow{margin:0 0 7px;color:#ffb28f;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.fti-header .fti-title{margin:0;font-size:clamp(1.8rem,3.4vw,2.65rem);line-height:1.1;letter-spacing:-.025em;color:#fff}
+.fti-header .fti-subtitle{max-width:900px;margin:9px 0 0;color:#e8edf1;font-size:1.02rem;line-height:1.5}
+@media(max-width:650px){.fti-header .fti-header-inner{padding:16px 16px 24px}.fti-header .fti-topbar{align-items:flex-start;flex-direction:column;gap:10px}.fti-header .fti-home{font-size:.86rem}}
+</style>
+</head>
+<body>
+<header class="fti-header">
+  <div class="fti-header-inner">
+    <div class="fti-topbar">
+      <div class="fti-brand"><span class="fti-mark">FTI</span><span>Flight Test Instrumentation</span></div>
+      <a class="fti-home" href="index.html">Back to FTI Tools</a>
+    </div>
+    <div class="fti-hero">
+      <div class="fti-eyebrow">Signal Analysis</div>
+      <h1 class="fti-title">Butterworth Filter Example</h1>
+      <p class="fti-subtitle">Visualize how an ideal analog Butterworth low-pass filter changes a sampled sine wave, its attenuation, and its frequency-domain representation.</p>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="card control-card" aria-labelledby="configuration-title">
+    <div class="section-head">
+      <div><div class="eyebrow">Signal and filter configuration</div><h2 id="configuration-title">Analysis Inputs</h2><p class="card-subtitle">Set the input tone, acquisition rate, cutoff frequency, and Butterworth pole count.</p></div>
+      <div id="overallStatus" class="status-pill status-good">Configuration valid</div>
+    </div>
+    <div class="controls-grid">
+      <div class="field"><label for="frequency">Signal Frequency (Hz)</label><input id="frequency" type="number" min="0.01" step="any" value="100"></div>
+      <div class="field"><label for="amplitude">Peak Amplitude</label><input id="amplitude" type="number" min="0.001" step="any" value="1"></div>
+      <div class="field"><label for="sampleRate">Sampling Rate (S/s)</label><input id="sampleRate" type="number" min="0.1" step="any" value="2000"></div>
+      <div class="field"><label for="cutoff">Filter Cutoff, -3 dB (Hz)</label><input id="cutoff" type="number" min="0.01" step="any" value="250"></div>
+      <div class="field"><label for="poles">Butterworth Poles</label><select id="poles"><option value="1">1 pole (6 dB/oct)</option><option value="2">2 poles (12 dB/oct)</option><option value="3">3 poles (18 dB/oct)</option><option value="4" selected>4 poles (24 dB/oct)</option><option value="6">6 poles (36 dB/oct)</option><option value="8">8 poles (48 dB/oct)</option></select></div>
+      <div class="field"><label for="duration">Display Duration (s)</label><input id="duration" type="number" min="0.002" max="20" step="any" value="0.05"></div>
+    </div>
+    <div class="button-row">
+      <button class="btn btn-primary" id="updateBtn" type="button">Update Analysis</button>
+      <button class="btn btn-secondary" id="resetBtn" type="button">Reset</button>
+    </div>
+    <div class="button-row presets" aria-label="Example presets">
+      <span class="presets-label">PRESETS</span>
+      <button class="btn btn-secondary btn-preset" data-preset="normal" type="button">Normal Operation</button>
+      <button class="btn btn-secondary btn-preset" data-preset="cutoff" type="button">At Cutoff</button>
+      <button class="btn btn-secondary btn-preset" data-preset="attenuated" type="button">Above Cutoff</button>
+      <button class="btn btn-secondary btn-preset" data-preset="nearNyquist" type="button">Near Nyquist</button>
+      <button class="btn btn-secondary btn-preset" data-preset="aliasing" type="button">Aliasing</button>
+      <button class="btn btn-secondary btn-preset" data-preset="undersampled" type="button">Poor Time Resolution</button>
+    </div>
+    <div id="errorBox" class="error-box" role="alert"></div>
+    <div class="note"><strong>Model scope:</strong> The filter magnitude uses the ideal continuous-time Butterworth response |H(f)| = 1 / √(1 + (f/f<sub>c</sub>)<sup>2N</sup>). The waveform includes the corresponding Butterworth phase. Aliasing is shown at acquisition, so frequencies above Nyquist fold into the sampled FFT.</div>
+  </section>
+
+  <section class="metrics" aria-label="Calculated results">
+    <div class="metric orange"><div class="metric-label">Nyquist Frequency</div><div class="metric-value" id="mNyquist">1.000 kHz</div></div>
+    <div class="metric" id="mSpsCard"><div class="metric-label">Samples per Cycle</div><div class="metric-value" id="mSps">20.000</div></div>
+    <div class="metric" id="mAttenCard"><div class="metric-label">Filter Attenuation</div><div class="metric-value" id="mAtten">-0.00 dB</div></div>
+    <div class="metric"><div class="metric-label">Output Peak</div><div class="metric-value" id="mOutput">1.0000</div></div>
+    <div class="metric" id="mAliasCard"><div class="metric-label">Observed / Alias Frequency</div><div class="metric-value" id="mAlias">100.000 Hz</div></div>
+    <div class="metric"><div class="metric-label">Group / Phase Result</div><div class="metric-value" id="mPhase">-61.9 deg</div></div>
+  </section>
+
+  <section class="charts">
+    <article class="card chart-card">
+      <div class="chart-title-row"><div><div class="eyebrow">Time domain</div><h2>Input Sine Wave</h2></div><div class="chart-readout" id="inputReadout">100 Hz | 1.000 pk</div></div>
+      <div class="canvas-wrap"><canvas id="inputCanvas" aria-label="Input waveform chart"></canvas></div>
+      <div class="chart-foot"><div class="legend"><span class="legend-item"><span class="swatch blue"></span>Continuous input</span><span class="legend-item"><span class="swatch red"></span>Acquired samples</span></div></div>
+    </article>
+    <article class="card chart-card">
+      <div class="chart-title-row"><div><div class="eyebrow">Frequency response</div><h2>Butterworth Low-Pass Rolloff</h2></div><div class="chart-readout" id="filterReadout">4 poles | fc 250 Hz</div></div>
+      <div class="canvas-wrap"><canvas id="filterCanvas" aria-label="Butterworth filter response chart"></canvas></div>
+      <div class="chart-foot">The orange marker identifies the selected signal frequency and its ideal filter attenuation.</div>
+    </article>
+    <article class="card chart-card">
+      <div class="chart-title-row"><div><div class="eyebrow">Time domain</div><h2>Waveform After Filter</h2></div><div class="chart-readout" id="outputReadout">0.9997 pk | -0.00 dB</div></div>
+      <div class="canvas-wrap"><canvas id="outputCanvas" aria-label="Filtered waveform chart"></canvas></div>
+      <div class="chart-foot"><div class="legend"><span class="legend-item"><span class="swatch"></span>Filtered signal</span></div><div class="note"><strong>Waveform note:</strong> This curve is an ideal, mathematically generated sine wave showing the predicted filter output. An actual acquired waveform consists of discrete sample values and may appear different depending on the sampling rate, sample timing, noise, quantization, and the response of the real filter and measurement system.</div></div>
+    </article>
+    <article class="card chart-card">
+      <div class="chart-title-row"><div><div class="eyebrow">Frequency domain</div><h2>Sampled-Signal FFT</h2></div><div class="chart-readout" id="fftReadout">Peak 100 Hz</div></div>
+      <div class="canvas-wrap"><canvas id="fftCanvas" aria-label="FFT chart"></canvas></div>
+      <div class="chart-foot"><div class="legend"><span class="legend-item"><span class="swatch blue"></span>Input FFT</span><span class="legend-item"><span class="swatch"></span>Filtered FFT</span></div></div>
+    </article>
+  </section>
+
+  <section class="card table-card">
+    <div class="section-head"><div><div class="eyebrow">Engineering checks</div><h2>Configuration Assessment</h2><p class="card-subtitle">Automated checks highlight filter placement and potential sampling problems.</p></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Check</th><th>Calculated Value</th><th>Status</th><th>Engineering Interpretation</th></tr></thead><tbody id="assessmentBody"></tbody></table></div>
+  </section>
+  <section class="card table-card" aria-labelledby="sources-title">
+    <div class="section-head"><div><div class="eyebrow">References</div><h2 id="sources-title">Engineering Basis for Status Checks</h2><p class="card-subtitle">References supporting the sampling and anti-aliasing guidance used by this example.</p></div></div>
+    <div class="note"><strong>Samples per cycle:</strong> The Nyquist-Shannon sampling theorem establishes the theoretical minimum sampling rate of more than twice the highest frequency of interest to avoid alias ambiguity. The 10 samples/cycle threshold used here is a practical waveform-resolution guideline rather than a Nyquist requirement. It provides substantially better time-domain representation than the two-sample theoretical limit.</div>
+    <div class="note"><strong>Cutoff vs Nyquist:</strong> An analog anti-alias filter should attenuate unwanted frequency content before it reaches the Nyquist frequency (f<sub>s</sub>/2). The page's cutoff ≤ 0.8 × Nyquist “MARGIN” threshold is a conservative design heuristic used by this tool, not a universal requirement. Required cutoff and stopband attenuation depend on the filter order, signal bandwidth, allowable alias error, and acquisition-system requirements.</div>
+    <div style="margin-top:14px;font-size:.84rem;color:var(--muted);line-height:1.6">
+      <strong>Sources:</strong><br>
+      1. C. E. Shannon, “Communication in the Presence of Noise,” <em>Proceedings of the IRE</em>, Vol. 37, No. 1, 1949, pp. 10–21. Basis for the sampling theorem and Nyquist sampling limit.<br>
+      2. Alan V. Oppenheim and Ronald W. Schafer, <em>Discrete-Time Signal Processing</em>, Pearson. Standard reference for sampling, aliasing, and discrete-time signal representation.<br>
+      3. Steven W. Smith, <em>The Scientist and Engineer's Guide to Digital Signal Processing</em>, California Technical Publishing, Chapters 3 and 14. Practical discussion of sampling, waveform representation, and analog anti-alias filters. Available from DSP Guide (dspguide.com).<br>
+      4. Analog Devices, <em>MT-002: What the Nyquist Criterion Means to Your Sampled Data System Design</em>. Practical treatment of Nyquist zones, aliasing, and the need for analog filtering ahead of an ADC.<br>
+      5. Analog Devices, <em>MT-005: Band-Limiting and Anti-Aliasing Filter Basics</em>. Practical guidance on transition bands and anti-alias filter requirements.
+    </div>
+  </section>
+</main>
+<footer>Flight Test Instrumentation Engineering Tools</footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const inputs=["frequency","amplitude","sampleRate","cutoff","poles","duration"];
+const presets={
+ normal:{frequency:100,amplitude:1,sampleRate:2000,cutoff:250,poles:4,duration:.05},
+ cutoff:{frequency:250,amplitude:1,sampleRate:4000,cutoff:250,poles:4,duration:.025},
+ attenuated:{frequency:600,amplitude:1,sampleRate:5000,cutoff:250,poles:4,duration:.018},
+ nearNyquist:{frequency:900,amplitude:1,sampleRate:2000,cutoff:750,poles:4,duration:.012},
+ aliasing:{frequency:1300,amplitude:1,sampleRate:2000,cutoff:1500,poles:2,duration:.012},
+ undersampled:{frequency:350,amplitude:1,sampleRate:1000,cutoff:450,poles:2,duration:.025}
+};
+let state=null,resizeTimer;
+function num(id){return Number($(id).value)}
+function formatHz(v){if(v>=1e6)return (v/1e6).toFixed(3)+" MHz";if(v>=1000)return (v/1000).toFixed(3)+" kHz";return v.toFixed(v<10?3:2)+" Hz"}
+function validate(){
+ const v={frequency:num("frequency"),amplitude:num("amplitude"),sampleRate:num("sampleRate"),cutoff:num("cutoff"),poles:num("poles"),duration:num("duration")};
+ const errors=[];inputs.forEach(id=>$(id).classList.remove("invalid"));
+ [["frequency",v.frequency,"Signal frequency must be greater than 0 Hz."],["amplitude",v.amplitude,"Amplitude must be greater than 0."],["sampleRate",v.sampleRate,"Sampling rate must be greater than 0 S/s."],["cutoff",v.cutoff,"Cutoff frequency must be greater than 0 Hz."],["duration",v.duration,"Display duration must be between 0.002 and 20 seconds."]].forEach(([id,val,msg])=>{if(!Number.isFinite(val)||val<=0||(id==="duration"&&(val<.002||val>20))){errors.push(msg);$(id).classList.add("invalid")}});
+ if(![1,2,3,4,6,8].includes(v.poles)){errors.push("Select a valid Butterworth pole count.");$("poles").classList.add("invalid")}
+ const box=$("errorBox");box.innerHTML=errors.join("<br>");box.classList.toggle("show",errors.length>0);return errors.length?null:v;
+}
+function butterMag(f,fc,n){if(f===0)return 1;const x=Math.pow(f/fc,2*n);return 1/Math.sqrt(1+x)}
+function butterPhase(f,fc,n){
+ if(f===0)return 0;let sum=0;
+ for(let k=1;k<=n;k++){const theta=Math.PI*(2*k+n-1)/(2*n);const re=-Math.sin((2*k-1)*Math.PI/(2*n));const im=Math.cos((2*k-1)*Math.PI/(2*n));sum-=Math.atan2(f/fc*im,1+(f/fc)*(-re));}
+ // Calculate phase directly from normalized Butterworth poles for reliable principal phase.
+ let hr=1,hi=0;for(let k=1;k<=n;k++){const angle=Math.PI/2+(2*k-1)*Math.PI/(2*n);const pr=Math.cos(angle),pi=Math.sin(angle);const dr=-pr,di=f/fc-pi;const den=dr*dr+di*di;const nr=dr/den,ni=-di/den;const tr=hr*nr-hi*ni,ti=hr*ni+hi*nr;hr=tr;hi=ti}return Math.atan2(hi,hr);
+}
+function aliasFrequency(f,fs){const wrapped=((f+fs/2)%fs+fs)%fs-fs/2;return Math.abs(wrapped)}
+function compute(v){const mag=butterMag(v.frequency,v.cutoff,v.poles),atten=20*Math.log10(mag),phase=butterPhase(v.frequency,v.cutoff,v.poles),nyquist=v.sampleRate/2,alias=aliasFrequency(v.frequency,v.sampleRate),spc=v.sampleRate/v.frequency;return {...v,mag,atten,phase,nyquist,alias,spc,outputAmp:v.amplitude*mag,isAliased:v.frequency>nyquist}}
+function setStatus(cls,text){const el=$("overallStatus");el.className="status-pill "+cls;el.textContent=text}
+function cardClass(id,cls){$(id).className="metric "+cls}
+function updateMetrics(s){
+ $("mNyquist").textContent=formatHz(s.nyquist);$("mSps").textContent=s.spc.toFixed(3);$("mAtten").textContent=s.atten.toFixed(2)+" dB";$("mOutput").textContent=s.outputAmp.toFixed(4);$("mAlias").textContent=formatHz(s.alias);$("mPhase").textContent=(s.phase*180/Math.PI).toFixed(1)+" deg";
+ cardClass("mSpsCard",s.spc>=10?"good":s.spc>=2?"warn":"bad");cardClass("mAttenCard",s.atten>-3?"good":s.atten>-20?"warn":"bad");cardClass("mAliasCard",s.isAliased?"bad":"good");
+ if(s.isAliased)setStatus("status-bad","Aliasing present");else if(s.spc<10)setStatus("status-warn","Sampling margin is low");else setStatus("status-good","Configuration valid");
+ $("inputReadout").textContent=formatHz(s.frequency)+" | "+s.amplitude.toFixed(3)+" pk";$("filterReadout").textContent=s.poles+" poles | fc "+formatHz(s.cutoff);$("outputReadout").textContent=s.outputAmp.toFixed(4)+" pk | "+s.atten.toFixed(2)+" dB";$("fftReadout").textContent="Peak "+formatHz(s.alias)+(s.isAliased?" (aliased)":"");
+}
+function setupCanvas(canvas){const r=canvas.parentElement.getBoundingClientRect(),dpr=Math.max(1,window.devicePixelRatio||1);canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);canvas.style.width=r.width+"px";canvas.style.height=r.height+"px";const c=canvas.getContext("2d");c.setTransform(dpr,0,0,dpr,0,0);return {c,w:r.width,h:r.height}}
+function niceTicks(min,max,count=5){const range=max-min;if(range<=0)return [min];const raw=range/count,pow=Math.pow(10,Math.floor(Math.log10(raw))),n=raw/pow,step=(n<1.5?1:n<3?2:n<7?5:10)*pow;const out=[];for(let x=Math.ceil(min/step)*step;x<=max+step*.01;x+=step)out.push(x);return out}
+function basePlot(canvas,xMin,xMax,yMin,yMax,xLabel,yLabel,opts={}){
+ const {c,w,h}=setupCanvas(canvas),p={l:62,r:18,t:18,b:46};c.clearRect(0,0,w,h);c.fillStyle="#FCFDFD";c.fillRect(0,0,w,h);const X=x=>p.l+(x-xMin)/(xMax-xMin)*(w-p.l-p.r),Y=y=>h-p.b-(y-yMin)/(yMax-yMin)*(h-p.t-p.b);
+ c.font="11px Segoe UI";c.lineWidth=1;c.strokeStyle="#E1E6EA";c.fillStyle="#66717C";c.textAlign="center";c.textBaseline="top";
+ const xt=opts.xTicks||niceTicks(xMin,xMax,6),yt=opts.yTicks||niceTicks(yMin,yMax,5);xt.forEach(x=>{const px=X(x);c.beginPath();c.moveTo(px,p.t);c.lineTo(px,h-p.b);c.stroke();c.fillText(opts.xFormat?opts.xFormat(x):x.toFixed(2),px,h-p.b+8)});c.textAlign="right";c.textBaseline="middle";yt.forEach(y=>{const py=Y(y);c.beginPath();c.moveTo(p.l,py);c.lineTo(w-p.r,py);c.stroke();c.fillText(opts.yFormat?opts.yFormat(y):y.toFixed(2),p.l-8,py)});
+ c.strokeStyle="#87919A";c.beginPath();c.moveTo(p.l,p.t);c.lineTo(p.l,h-p.b);c.lineTo(w-p.r,h-p.b);c.stroke();c.fillStyle="#4D5862";c.textAlign="center";c.textBaseline="bottom";c.fillText(xLabel,p.l+(w-p.l-p.r)/2,h-3);c.save();c.translate(14,p.t+(h-p.t-p.b)/2);c.rotate(-Math.PI/2);c.fillText(yLabel,0,0);c.restore();return {c,w,h,p,X,Y};
+}
+function drawWave(canvas,s,filtered=false){
+ const amp=filtered?s.outputAmp:s.amplitude,phase=filtered?s.phase:0,yLim=Math.max(s.amplitude,amp)*1.15;const plot=basePlot(canvas,0,s.duration,-yLim,yLim,"Time (s)","Amplitude",{xFormat:x=>x.toFixed(s.duration<.1?3:2),yFormat:y=>y.toFixed(2)}),{c,X,Y}=plot;
+ const points=Math.min(1800,Math.max(500,Math.round(plot.w*2)));c.strokeStyle=filtered?"#FF4F00":"#2878B5";c.lineWidth=2;c.beginPath();for(let i=0;i<points;i++){const t=s.duration*i/(points-1),y=amp*Math.sin(2*Math.PI*s.frequency*t+phase);i?c.lineTo(X(t),Y(y)):c.moveTo(X(t),Y(y))}c.stroke();
+ if(!filtered){const sampleCount=Math.floor(s.duration*s.sampleRate)+1,skip=Math.max(1,Math.ceil(sampleCount/250));c.fillStyle="#C93C37";for(let i=0;i<sampleCount;i+=skip){const t=i/s.sampleRate;if(t>s.duration)break;const y=amp*Math.sin(2*Math.PI*s.frequency*t+phase);c.beginPath();c.arc(X(t),Y(y),2.5,0,Math.PI*2);c.fill()}}
+}
+function drawFilter(s){
+ const minF=Math.max(.01,Math.min(s.cutoff,s.frequency,s.nyquist)/100),maxF=Math.max(s.cutoff,s.frequency,s.nyquist)*10,minL=Math.log10(minF),maxL=Math.log10(maxF);const plot=basePlot($("filterCanvas"),minL,maxL,-80,3,"Frequency (Hz, log scale)","Magnitude (dB)",{xTicks:niceLogTicks(minF,maxF).map(Math.log10),xFormat:l=>compactHz(Math.pow(10,l)),yTicks:[-80,-60,-40,-20,-10,-3,0],yFormat:y=>y+""}),{c,X,Y}=plot;
+ c.strokeStyle="#FF4F00";c.lineWidth=2.3;c.beginPath();for(let i=0;i<700;i++){const l=minL+(maxL-minL)*i/699,f=Math.pow(10,l),db=Math.max(-100,20*Math.log10(butterMag(f,s.cutoff,s.poles)));i?c.lineTo(X(l),Y(db)):c.moveTo(X(l),Y(db))}c.stroke();
+ c.setLineDash([5,4]);c.strokeStyle="#7A858E";c.beginPath();c.moveTo(X(Math.log10(s.cutoff)),Y(-80));c.lineTo(X(Math.log10(s.cutoff)),Y(3));c.stroke();c.setLineDash([]);
+ const mx=X(Math.log10(s.frequency)),my=Y(Math.max(-80,s.atten));c.fillStyle="#111820";c.beginPath();c.arc(mx,my,6,0,Math.PI*2);c.fill();c.fillStyle="#FF4F00";c.beginPath();c.arc(mx,my,3.5,0,Math.PI*2);c.fill();
+}
+function niceLogTicks(min,max){const ticks=[];for(let e=Math.floor(Math.log10(min));e<=Math.ceil(Math.log10(max));e++){[1,2,5].forEach(m=>{const v=m*Math.pow(10,e);if(v>=min&&v<=max)ticks.push(v)})}return ticks}
+function compactHz(v){if(v>=1e4)return v.toExponential(0).replace("e+","e");if(v<1)return v.toFixed(2);return Math.round(v)+""}
+function fftReal(samples){const n=samples.length,re=new Float64Array(n),im=new Float64Array(n);for(let i=0;i<n;i++)re[i]=samples[i];let j=0;for(let i=1;i<n;i++){let bit=n>>1;for(;j&bit;bit>>=1)j^=bit;j^=bit;if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]]}}for(let len=2;len<=n;len<<=1){const ang=-2*Math.PI/len,wr0=Math.cos(ang),wi0=Math.sin(ang);for(let i=0;i<n;i+=len){let wr=1,wi=0;for(let k=0;k<len/2;k++){const uR=re[i+k],uI=im[i+k],vR=re[i+k+len/2]*wr-im[i+k+len/2]*wi,vI=re[i+k+len/2]*wi+im[i+k+len/2]*wr;re[i+k]=uR+vR;im[i+k]=uI+vI;re[i+k+len/2]=uR-vR;im[i+k+len/2]=uI-vI;const nwr=wr*wr0-wi*wi0;wi=wr*wi0+wi*wr0;wr=nwr}}}return {re,im}}
+function drawFFT(s){
+ let n=2048;const input=new Float64Array(n),output=new Float64Array(n);for(let i=0;i<n;i++){const win=.5-.5*Math.cos(2*Math.PI*i/(n-1)),t=i/s.sampleRate;input[i]=s.amplitude*Math.sin(2*Math.PI*s.frequency*t)*win;output[i]=s.outputAmp*Math.sin(2*Math.PI*s.frequency*t+s.phase)*win}const a=fftReal(input),b=fftReal(output),bins=n/2+1,dbA=[],dbB=[];let max=1e-15;for(let i=0;i<bins;i++){max=Math.max(max,Math.hypot(a.re[i],a.im[i]),Math.hypot(b.re[i],b.im[i]))}for(let i=0;i<bins;i++){dbA.push(Math.max(-100,20*Math.log10(Math.hypot(a.re[i],a.im[i])/max)));dbB.push(Math.max(-100,20*Math.log10(Math.hypot(b.re[i],b.im[i])/max)))}
+ const plot=basePlot($("fftCanvas"),0,s.nyquist,-100,3,"Frequency (Hz)","Relative Magnitude (dB)",{xFormat:compactHz,yTicks:[-100,-80,-60,-40,-20,0],yFormat:y=>y+""}),{c,X,Y}=plot;function line(data,color){c.strokeStyle=color;c.lineWidth=2;c.beginPath();for(let i=0;i<bins;i++){const f=i*s.sampleRate/n;i?c.lineTo(X(f),Y(data[i])):c.moveTo(X(f),Y(data[i]))}c.stroke()}line(dbA,"#2878B5");line(dbB,"#FF4F00");
+}
+function assessment(s){const rows=[];function add(name,val,level,status,text){rows.push(`<tr><td>${name}</td><td class="tech">${val}</td><td class="flag ${level}">${status}</td><td>${text}</td></tr>`)}
+ add("Nyquist criterion",`${formatHz(s.frequency)} vs ${formatHz(s.nyquist)}`,s.isAliased?"bad":"good",s.isAliased?"FAIL":"PASS",s.isAliased?`The input is above Nyquist and appears at ${formatHz(s.alias)} in sampled data.`:"The selected tone is below the Nyquist frequency.");
+ add("Samples per cycle",s.spc.toFixed(3),s.spc>=10?"good":s.spc>=2?"warn":"bad",s.spc>=10?"GOOD":s.spc>=2?"CAUTION":"FAIL",s.spc>=10?"At least 10 samples/cycle provides a clear time-domain representation.":s.spc>=2?"Nyquist may be met, but waveform shape and peak capture are poorly represented.":"Fewer than 2 samples/cycle causes aliasing.");
+ add("Filter placement",`f/fc = ${(s.frequency/s.cutoff).toFixed(3)}`,s.frequency<s.cutoff*.8?"good":s.frequency<=s.cutoff?"warn":"bad",s.frequency<s.cutoff*.8?"PASSBAND":s.frequency<=s.cutoff?"TRANSITION":"STOPBAND",s.frequency<s.cutoff*.8?"The selected tone is comfortably below cutoff.":s.frequency<=s.cutoff?"The selected tone is approaching the -3 dB cutoff region.":"The selected tone is above cutoff and is intentionally attenuated.");
+ add("Amplitude response",`${s.atten.toFixed(2)} dB / ${(s.mag*100).toFixed(2)}%`,s.atten>-3?"good":s.atten>-20?"warn":"bad",s.atten>-3?"LOW LOSS":s.atten>-20?"ATTENUATED":"STRONG REJECTION",`The ideal filter output peak is ${s.outputAmp.toFixed(4)} for an input peak of ${s.amplitude.toFixed(4)}.`);
+ add("Cutoff vs Nyquist",`${formatHz(s.cutoff)} vs ${formatHz(s.nyquist)}`,s.cutoff<=s.nyquist*.8?"good":s.cutoff<s.nyquist?"warn":"bad",s.cutoff<=s.nyquist*.8?"MARGIN":s.cutoff<s.nyquist?"LIMITED MARGIN":"CAUTION",s.cutoff<s.nyquist?"The cutoff is below Nyquist. Verify that the real anti-alias filter provides enough rejection before Nyquist.":"A cutoff at or above Nyquist does not provide pre-alias protection at the folding boundary.");
+ $("assessmentBody").innerHTML=rows.join("");
+}
+function update(){const v=validate();if(!v)return;state=compute(v);updateMetrics(state);drawWave($("inputCanvas"),state,false);drawFilter(state);drawWave($("outputCanvas"),state,true);drawFFT(state);assessment(state)}
+function applyPreset(name){const p=presets[name];Object.entries(p).forEach(([k,v])=>$(k).value=v);document.querySelectorAll(".btn-preset").forEach(b=>b.classList.toggle("active",b.dataset.preset===name));update()}
+$("updateBtn").addEventListener("click",update);$("resetBtn").addEventListener("click",()=>applyPreset("normal"));document.querySelectorAll(".btn-preset").forEach(b=>b.addEventListener("click",()=>applyPreset(b.dataset.preset)));inputs.forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter")update()}));window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(state){drawWave($("inputCanvas"),state,false);drawFilter(state);drawWave($("outputCanvas"),state,true);drawFFT(state)}},120)});applyPreset("normal");
+</script>
+</body>
+</html>
