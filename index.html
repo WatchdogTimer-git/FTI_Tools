@@ -322,7 +322,7 @@ main {
 
     flex-direction:column;
 
-    min-height:285px;
+    min-height:224px;
 
     overflow:hidden;
 
@@ -477,42 +477,6 @@ main {
 .open-tool::after {
     transform:
         translateX(4px);
-}
-
-
-/* =========================================================
-   TOOL CARD ICON
-========================================================= */
-
-.tool-icon {
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    width:46px;
-    height:46px;
-
-    margin-bottom:15px;
-
-    color:var(--blue-dark);
-
-    background:
-        var(--blue-light);
-
-    border:
-        1px solid
-        #b9d9ef;
-
-    border-radius:8px;
-
-    font-family:
-        Consolas,
-        monospace;
-
-    font-size:14px;
-    font-weight:800;
 }
 
 
@@ -782,13 +746,13 @@ in the browser and are organized by engineering function.
 <div class="section-heading"><div><h2>Parameter Setup</h2><p>Tools for exploring data-acquisition and sensor parameter setup, including ADC range, gain, excitation, offset, sensitivity, resolution, clipping, and conversion errors.</p></div><div class="section-tag">2 TOOLS</div></div>
 <div class="tool-grid">
 <a class="tool-card" href="Parameter Setup.html">
-<div class="tool-accent"></div><div class="tool-body"><div class="tool-icon">ADC</div><div class="tool-type">Parameter Setup</div><h3>ADC Parameter Setup</h3>
+<div class="tool-accent"></div><div class="tool-body"><div class="tool-type">Parameter Setup</div><h3>ADC Parameter Setup</h3>
 <p class="tool-description">Explore how ADC bit depth, usable counts, voltage limits, gain, excitation, sensor sensitivity, and pre-gain offset affect measurement range and resolution.</p>
 <ul class="feature-list"><li>ADC Range</li><li>Gain</li><li>Excitation</li><li>Resolution</li><li>Clipping</li><li>Quantization</li><li>ENOB</li></ul>
 <div class="open-tool">Open Parameter Setup</div></div></a>
 
 <a class="tool-card" href="PCM Framemap Tool.html">
-<div class="tool-accent"></div><div class="tool-body"><div class="tool-icon">PCM</div><div class="tool-type">Parameter Setup</div><h3>PCM Framemap Tool</h3>
+<div class="tool-accent"></div><div class="tool-body"><div class="tool-type">Parameter Setup</div><h3>PCM Framemap Tool</h3>
 <p class="tool-description">Build and explore a 16-bit PCM major frame, configure frame structure and rate, place periodically sampled parameters, and visualize how parameter placement affects sample rates.</p>
 <ul class="feature-list"><li>Framemap Builder</li><li>Bit Rate</li><li>Frame Sync</li><li>SFID</li><li>Parameter Placement</li><li>Sample Rates</li></ul>
 <div class="open-tool">Open PCM Framemap Tool</div></div></a>
@@ -797,7 +761,7 @@ in the browser and are organized by engineering function.
 <div class="section-heading"><div><h2>Signal Analysis</h2><p>Tools for exploring filtering, sampling, frequency response, aliasing, and time- and frequency-domain signal behavior.</p></div><div class="section-tag">1 TOOL</div></div>
 <div class="tool-grid">
 <a class="tool-card" href="Butterworth Filter Example.html">
-<div class="tool-accent"></div><div class="tool-body"><div class="tool-icon">BW</div><div class="tool-type">Signal Analysis</div><h3>Butterworth Filter Example</h3>
+<div class="tool-accent"></div><div class="tool-body"><div class="tool-type">Signal Analysis</div><h3>Butterworth Filter Example</h3>
 <p class="tool-description">Visualize an ideal analog Butterworth low-pass filter, including attenuation, phase response, sampled waveforms, aliasing behavior, and the sampled-signal FFT.</p>
 <ul class="feature-list"><li>Low-Pass Filter</li><li>Frequency Response</li><li>Sampling</li><li>Aliasing</li><li>FFT</li><li>Engineering Checks</li></ul>
 <div class="open-tool">Open Butterworth Filter Example</div></div></a>
@@ -823,9 +787,7 @@ flight test acquisition systems.
 <a class="tool-card" href="ARINC 429 Encoder And Decoder.html">
 <div class="tool-accent"></div>
 <div class="tool-body">
-<div class="tool-icon">
-429
-</div>
+
 <div class="tool-type">
 ARINC 429
 </div>
@@ -866,9 +828,7 @@ Open Encoder / Decoder
 <a class="tool-card" href="ARINC 429 Data Conversion Map.html">
 <div class="tool-accent"></div>
 <div class="tool-body">
-<div class="tool-icon">
-A→D
-</div>
+
 <div class="tool-type">
 ARINC 429
 </div>
@@ -905,14 +865,14 @@ Open Conversion Map
 </div>
 </section>
 <section class="tool-section" id="data-measurement"><div class="section-heading"><div><h2>Data &amp; Measurement Tools</h2><p>Utilities for channel scaling, measurement uncertainty analysis, and general-purpose integer and bitfield inspection.</p></div><div class="section-tag">3 TOOLS</div></div><div class="tool-grid">
-<a class="tool-card" href="FTI Channel Scaling Tool.html"><div class="tool-accent"></div><div class="tool-body"><div class="tool-icon">y=mx+b</div><div class="tool-type">Parameter Setup</div><h3>FTI Channel Scaling Tool</h3><p class="tool-description">Calculate two-point linear scaling, gain, offset, span, and forward or reverse conversions between channel input and engineering units.</p><ul class="feature-list"><li>Two-Point Scale</li><li>Gain</li><li>Offset</li><li>Forward</li><li>Reverse</li></ul><div class="open-tool">Open Scaling Tool</div></div></a>
-<a class="tool-card" href="Measurement Uncertainty Tool.html"><div class="tool-accent"></div><div class="tool-body"><div class="tool-icon">±U</div><div class="tool-type">Measurement Analysis</div><h3>Measurement Uncertainty Tool</h3><p class="tool-description">Create an uncertainty budget using EU, percent-of-full-scale, and percent-of-reading contributors with standard and expanded RSS results.</p><ul class="feature-list"><li>RSS</li><li>% FS</li><li>% Reading</li><li>Distributions</li><li>Coverage Factor</li></ul><div class="open-tool">Open Uncertainty Tool</div></div></a>
-<a class="tool-card" href="Binary Hex Interactive Bitfield Tool.html"><div class="tool-accent"></div><div class="tool-body"><div class="tool-icon">0x</div><div class="tool-type">Data Utilities</div><h3>Binary / Hex / Interactive Bitfield</h3><p class="tool-description">Convert binary, hexadecimal, unsigned, and signed two's-complement values while toggling individual bits in an interactive word map.</p><ul class="feature-list"><li>8–64 Bit</li><li>BigInt</li><li>Two's Complement</li><li>Interactive Bits</li></ul><div class="open-tool">Open Bitfield Tool</div></div></a></div></section>
+<a class="tool-card" href="FTI Channel Scaling Tool.html"><div class="tool-accent"></div><div class="tool-body"><div class="tool-type">Parameter Setup</div><h3>FTI Channel Scaling Tool</h3><p class="tool-description">Calculate two-point linear scaling, gain, offset, span, and forward or reverse conversions between channel input and engineering units.</p><ul class="feature-list"><li>Two-Point Scale</li><li>Gain</li><li>Offset</li><li>Forward</li><li>Reverse</li></ul><div class="open-tool">Open Scaling Tool</div></div></a>
+<a class="tool-card" href="Measurement Uncertainty Tool.html"><div class="tool-accent"></div><div class="tool-body"><div class="tool-type">Measurement Analysis</div><h3>Measurement Uncertainty Tool</h3><p class="tool-description">Create an uncertainty budget using EU, percent-of-full-scale, and percent-of-reading contributors with standard and expanded RSS results.</p><ul class="feature-list"><li>RSS</li><li>% FS</li><li>% Reading</li><li>Distributions</li><li>Coverage Factor</li></ul><div class="open-tool">Open Uncertainty Tool</div></div></a>
+<a class="tool-card" href="Binary Hex Interactive Bitfield Tool.html"><div class="tool-accent"></div><div class="tool-body"><div class="tool-type">Data Utilities</div><h3>Binary / Hex / Interactive Bitfield</h3><p class="tool-description">Convert binary, hexadecimal, unsigned, and signed two's-complement values while toggling individual bits in an interactive word map.</p><ul class="feature-list"><li>8–64 Bit</li><li>BigInt</li><li>Two's Complement</li><li>Interactive Bits</li></ul><div class="open-tool">Open Bitfield Tool</div></div></a></div></section>
 <section class="tool-section" id="references">
 <div class="section-heading"><div><h2>Engineering References</h2><p>Curated technical standards, installation guidance, measurement references, data-bus documentation, telemetry resources, and commonly used engineering software.</p></div><div class="section-tag">1 RESOURCE</div></div>
 <div class="tool-grid">
 <a class="tool-card" href="FTI Useful Links.html">
-<div class="tool-accent"></div><div class="tool-body"><div class="tool-icon">REF</div><div class="tool-type">Engineering References</div><h3>FTI Useful Links</h3>
+<div class="tool-accent"></div><div class="tool-body"><div class="tool-type">Engineering References</div><h3>FTI Useful Links</h3>
 <p class="tool-description">A curated reference library for flight test instrumentation engineering, including aircraft installation guidance, wiring standards, MIL-spec connectors, sensors and measurement, avionics data buses, telemetry, calibration, and engineering software.</p>
 <ul class="feature-list"><li>Installation</li><li>Wiring</li><li>Connectors</li><li>Measurement</li><li>Data Buses</li><li>Telemetry</li><li>Standards</li></ul>
 <div class="open-tool">Open Useful Links</div></div></a>
