@@ -3,145 +3,624 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ARINC 429 Data Conversion Map - Temporarily Unavailable</title>
+
+<title>ARINC 429 Data Conversion Map</title>
+
 <style>
 :root {
-  --orange: #ff4f00;
-  --orange-hover: #db4300;
-  --orange-soft: #fff1e9;
-  --charcoal: #111820;
-  --bg: #f4f6f8;
-  --card: #ffffff;
-  --text: #202a33;
-  --muted: #66717c;
-  --border: #d8dee4;
-  --shadow: 0 5px 18px rgba(17,24,32,.08);
+    --bg: #eef2f6;
+    --card: #ffffff;
+    --ink: #1f2933;
+    --muted: #66717c;
+    --blue: #0078d4;
+    --blue-dark: #005a9e;
+    --border: #c9d1d9;
+
+    --label: #e5d5f7;
+    --sdi: #cceccc;
+    --data: #c7e2f7;
+    --ssm: #fae7ae;
+    --parity: #f7c7cb;
+    --status: #e2e4e7;
+    --bus: #f5d2b4;
+    --time: #d9e8fb;
+
+    --line-data: #0078d4;
+    --line-sdi: #107c10;
+    --line-ssm: #b27a00;
+    --line-parity: #c42b1c;
 }
-* { box-sizing: border-box; }
+
+* {
+    box-sizing: border-box;
+}
+
 body {
-  margin: 0;
-  font-family: "Segoe UI", Arial, sans-serif;
-  color: var(--text);
-  background: var(--bg);
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
 }
-.fti-header {
-  color: #fff;
-  background: linear-gradient(135deg,#111820 0%,#25313b 68%,#7a2c0b 100%);
-  border-bottom: 4px solid var(--orange);
+
+header {
+    padding: 22px 28px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #17283a, #294e70);
 }
-.fti-header-inner {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 18px 24px 28px;
+
+header h1 {
+    margin: 0;
+    font-size: 25px;
 }
-.fti-topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 18px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid rgba(255,255,255,.13);
+
+header p {
+    margin: 6px 0 0;
+    color: #d4e0ea;
 }
-.fti-brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-weight: 700;
-  letter-spacing: .04em;
-}
-.fti-mark {
-  width: 42px;
-  height: 42px;
-  border: 2px solid rgba(255,255,255,.65);
-  border-radius: 10px;
-  display: grid;
-  place-items: center;
-  font-size: 13px;
-}
-.fti-home {
-  color: #fff;
-  text-decoration: none;
-  border: 1px solid rgba(255,255,255,.38);
-  padding: 8px 13px;
-  border-radius: 8px;
-  background: rgba(255,255,255,.08);
-  font-weight: 600;
-}
-.fti-home:hover, .fti-home:focus-visible {
-  background: var(--orange);
-  border-color: var(--orange);
-}
-.fti-hero { padding-top: 22px; }
-.fti-eyebrow {
-  margin: 0 0 7px;
-  color: #ffb28f;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
-.fti-title {
-  margin: 0;
-  color: #fff;
-  font-size: clamp(1.8rem,3.4vw,2.65rem);
-  line-height: 1.1;
-  letter-spacing: -.025em;
-}
-.fti-subtitle {
-  max-width: 900px;
-  margin: 9px 0 0;
-  color: #e8edf1;
-  font-size: 1.02rem;
-  line-height: 1.5;
-}
+
 main {
-  max-width: 900px;
-  margin: 48px auto;
-  padding: 0 18px 48px;
+    max-width: 1500px;
+    margin: 20px auto;
+    padding: 0 18px 40px;
 }
-.notice-card {
-  padding: 44px 36px;
-  text-align: center;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-top: 5px solid var(--orange);
-  border-radius: 12px;
-  box-shadow: var(--shadow);
+
+.card {
+    margin-bottom: 18px;
+    padding: 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
 }
-.status-icon {
-  width: 68px;
-  height: 68px;
-  margin: 0 auto 20px;
-  display: grid;
-  place-items: center;
-  color: var(--orange-hover);
-  background: var(--orange-soft);
-  border: 1px solid #ffc2a6;
-  border-radius: 50%;
-  font-size: 34px;
-  font-weight: 700;
-}
+
 h2 {
-  margin: 0 0 12px;
-  color: var(--charcoal);
-  font-size: 1.65rem;
+    margin: 0 0 8px;
+    color: #17365d;
+    font-size: 19px;
 }
-p {
-  margin: 0 auto;
-  max-width: 650px;
-  color: var(--muted);
-  line-height: 1.65;
+
+.description {
+    color: var(--muted);
+    line-height: 1.5;
 }
-@media (max-width: 650px) {
-  .fti-header-inner { padding: 16px 16px 24px; }
-  .fti-topbar { align-items: flex-start; flex-direction: column; gap: 10px; }
-  .fti-home { font-size: .86rem; }
-  main { margin-top: 28px; }
-  .notice-card { padding: 34px 22px; }
+
+/* Input */
+
+.inputs {
+    display: grid;
+    grid-template-columns: 1fr 170px;
+    gap: 10px;
 }
+
+input,
+button {
+    padding: 10px;
+    border: 1px solid #999999;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+input {
+    font-family: Consolas, monospace;
+}
+
+#word {
+    font-size: 20px;
+}
+
+button {
+    color: #ffffff;
+    background: var(--blue);
+    border: 0;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+button:hover {
+    background: var(--blue-dark);
+}
+
+.error {
+    display: none;
+    margin-top: 10px;
+    padding: 10px;
+    color: #a4262c;
+    background: #fde7e9;
+    border: 1px solid #d13438;
+    border-radius: 5px;
+}
+
+/* Summary */
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 9px;
+    margin-top: 15px;
+}
+
+.summary-box {
+    padding: 10px;
+    background: #f6f8fa;
+    border: 1px solid #d6dce1;
+    border-radius: 6px;
+}
+
+.summary-box small {
+    display: block;
+    color: var(--muted);
+}
+
+.summary-box strong {
+    display: block;
+    margin-top: 3px;
+    font-family: Consolas, monospace;
+}
+
+/* Legend and field colors */
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 14px 0;
+    font-size: 12px;
+}
+
+.legend span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.legend i {
+    display: block;
+    width: 15px;
+    height: 15px;
+    border: 1px solid #777777;
+    border-radius: 3px;
+}
+
+.label {
+    background: var(--label);
+}
+
+.sdi {
+    background: var(--sdi);
+}
+
+.data {
+    background: var(--data);
+}
+
+.ssm {
+    background: var(--ssm);
+}
+
+.parity {
+    background: var(--parity);
+}
+
+.status {
+    background: var(--status);
+}
+
+.bus {
+    background: var(--bus);
+}
+
+.time {
+    background: var(--time);
+}
+
+/* Graphical diagram */
+
+.scroll {
+    overflow-x: auto;
+}
+
+.diagram {
+    position: relative;
+    min-width: 1220px;
+    padding-bottom: 10px;
+}
+
+.title-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 18px 0 6px;
+}
+
+.title-row b {
+    color: #17365d;
+}
+
+.title-row span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.word32 {
+    display: grid;
+    grid-template-columns: repeat(32, 1fr);
+    gap: 3px;
+}
+
+.bit {
+    min-width: 31px;
+    text-align: center;
+    border: 1px solid #7d8790;
+    border-radius: 4px;
+    user-select: none;
+    transition:
+        transform 0.08s ease,
+        box-shadow 0.08s ease,
+        filter 0.08s ease;
+}
+
+.bit.clickable {
+    cursor: pointer;
+}
+
+.bit.clickable:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 3px 7px rgba(0, 0, 0, 0.2);
+    filter: brightness(0.98);
+}
+
+.bit-name {
+    padding-top: 3px;
+    color: #555555;
+    font-size: 9px;
+}
+
+.bit-value {
+    padding: 1px 0 5px;
+    font-family: Consolas, monospace;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.bit.one {
+    outline: 2px solid #333333;
+    outline-offset: -3px;
+}
+
+.bit.selected {
+    outline: 3px solid #ff9800 !important;
+    outline-offset: -3px;
+    box-shadow: 0 0 7px rgba(255, 152, 0, 0.45);
+}
+
+.uncaptured {
+    margin: 8px 0;
+    padding: 7px 10px;
+    background: #f8f1fd;
+    border: 1px solid #c8a5e3;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+/* Mapping lines */
+
+.spacer {
+    position: relative;
+    height: 110px;
+}
+
+.mapping-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.mapping-svg path {
+    fill: none;
+    stroke-width: 1.5;
+    opacity: 0.3;
+}
+
+.mapping-svg path.data {
+    stroke: var(--line-data);
+}
+
+.mapping-svg path.sdi {
+    stroke: var(--line-sdi);
+}
+
+.mapping-svg path.ssm {
+    stroke: var(--line-ssm);
+}
+
+.mapping-svg path.parity {
+    stroke: var(--line-parity);
+}
+
+.mapping-svg path.active {
+    stroke-width: 4;
+    opacity: 1;
+}
+
+.note {
+    margin-top: 14px;
+    padding: 11px 13px;
+    line-height: 1.45;
+    background: #eef7ff;
+    border-left: 4px solid var(--blue);
+}
+
+/* Generated values */
+
+.outputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.output {
+    padding: 14px;
+    background: #f4faff;
+    border: 2px solid var(--blue);
+    border-radius: 7px;
+}
+
+.output small {
+    color: var(--muted);
+}
+
+.output strong {
+    display: block;
+    margin-top: 5px;
+    color: var(--blue-dark);
+    font-family: Consolas, monospace;
+    font-size: 21px;
+}
+
+.bus-control {
+    display: grid;
+    grid-template-columns: minmax(220px, 360px);
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.bus-control label {
+    color: #44515d;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.bus-control input {
+    display: block;
+    width: 100%;
+    margin-top: 5px;
+}
+
+/* Mapping table */
+
+.mapping-table-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0 12px;
+}
+
+.mapping-table-legend span {
+    padding: 4px 9px;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.function-label {
+    background: var(--label);
+}
+
+.function-sdi {
+    background: var(--sdi);
+}
+
+.function-data {
+    background: var(--data);
+}
+
+.function-ssm {
+    background: var(--ssm);
+}
+
+.function-parity {
+    background: var(--parity);
+}
+
+.mapping-table-container {
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #d6dde3;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+thead th {
+    padding: 11px 14px;
+    color: #ffffff;
+    background: #17365d;
+    border: 0;
+    font-size: 12px;
+    text-align: left;
+}
+
+thead th:first-child {
+    text-align: center;
+}
+
+tbody tr {
+    cursor: pointer;
+}
+
+tbody tr:nth-child(even) {
+    background: #fafbfc;
+}
+
+tbody tr:hover td {
+    background: #eef6fc;
+}
+
+tbody td {
+    padding: 8px 14px;
+    border-bottom: 1px solid #e5e9ed;
+    font-size: 13px;
+}
+
+tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.mapping-bit-number {
+    width: 100px;
+    color: #17365d;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.function-badge,
+.bit-badge {
+    display: inline-block;
+    min-width: 70px;
+    padding: 4px 8px;
+    font: 700 12px Consolas, monospace;
+    text-align: center;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 5px;
+}
+
+.bim-badge {
+    color: #005a9e;
+    background: #e8f3fc;
+    border-color: #9ccef1;
+}
+
+.abm-badge {
+    color: #107c10;
+    background: #e8f5e9;
+    border-color: #a5d6a7;
+}
+
+.not-captured {
+    color: #8a939b;
+    font-size: 12px;
+    font-style: italic;
+}
+
+.mapping-row-selected td {
+    background: #fff5d9 !important;
+    box-shadow:
+        inset 0 2px #ff9800,
+        inset 0 -2px #ff9800;
+}
+
+.mapping-row-selected td:first-child {
+    box-shadow:
+        inset 3px 0 #ff9800,
+        inset 0 2px #ff9800,
+        inset 0 -2px #ff9800;
+}
+
+.mapping-row-selected td:last-child {
+    box-shadow:
+        inset -3px 0 #ff9800,
+        inset 0 2px #ff9800,
+        inset 0 -2px #ff9800;
+}
+
+@media (max-width: 700px) {
+    .inputs,
+    .outputs {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================================
+   SHARED FTI INTERNATIONAL ORANGE THEME
+========================================================= */
+:root{
+  --orange:#ff4f00;--orange-hover:#db4300;--orange-light:#ff6a1a;
+  --orange-soft:#fff1e9;--orange-wash:#fff8f4;--charcoal:#111820;
+  --charcoal-2:#1b2630;--bg:#f4f6f8;--card:#ffffff;--text:#202a33;
+  --muted:#66717c;--border:#d8dee4;--focus:rgba(255,79,0,.25);
+  --shadow:0 5px 18px rgba(17,24,32,.08);--shadow-hover:0 12px 28px rgba(17,24,32,.14);
+}
+body{background:var(--bg);color:var(--text)}
+header,.hero{background:linear-gradient(135deg,#111820 0%,#25313b 68%,#7a2c0b 100%);border-bottom:4px solid var(--orange)}
+header{padding:28px 30px}
+.header-inner,.topbar,.hero-inner,main,.page{max-width:1400px}
+.site-category,.eyebrow{color:#ffb28f}
+header p,.hero p{color:#e8edf1}
+h2,.card h2,.section h2,.section-heading h2,.tool-card h3,.card h3{color:var(--charcoal)}
+a{accent-color:var(--orange)}
+.card,.intro-card,.tool-card,.summary-box,.mapping-table-container,.quicknav{border-color:var(--border);box-shadow:var(--shadow)}
+.card{border-radius:12px}
+.tool-card,.card{transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.tool-card:hover,.card:hover{border-color:rgba(255,79,0,.55);box-shadow:var(--shadow-hover)}
+button,.primary-button,.card a.open{background:var(--orange);color:#fff}
+button:hover,.primary-button:hover,.card a.open:hover{background:var(--orange-hover)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+input:focus,select:focus{border-color:var(--orange);outline:2px solid var(--focus)}
+.mode-button,.tab{background:#e7eaed;color:#28323b}
+.mode-button.active,.tab.active{background:var(--orange);color:#fff}
+.generated,.output{border-color:var(--orange);background:var(--orange-wash)}
+.generated .value,.output strong,.result-large,.open-tool,.tool-type{color:var(--orange-hover)}
+.note{background:var(--orange-wash);border-left-color:var(--orange)}
+.tool-accent{background:linear-gradient(90deg,var(--orange),var(--orange-light))}
+.tool-icon,.icon{color:var(--orange-hover);background:var(--orange-soft);border-color:#ffc2a6}
+.section-tag{color:#a93600;background:var(--orange-soft);border-color:#ffc2a6}
+.nav-link:hover{color:var(--orange-hover);border-bottom-color:var(--orange)}
+.feature-list li{background:#f6f7f8;border-color:#dde2e6}
+thead th{background:var(--charcoal-2)}
+tbody tr:hover td{background:var(--orange-wash)}
+.mapping-row-selected td{background:#fff0e7!important;box-shadow:inset 0 2px var(--orange),inset 0 -2px var(--orange)}
+.bit.selected{outline-color:var(--orange)!important;box-shadow:0 0 8px rgba(255,79,0,.45)}
+.home-link{border-color:rgba(255,255,255,.38);background:rgba(255,255,255,.08)}
+.home-link:hover{background:var(--orange);border-color:var(--orange)}
+.quicknav a{color:#a93600;background:var(--orange-soft)}
+.group-label{background:linear-gradient(90deg,var(--charcoal),#56301f);border-left:5px solid var(--orange)}
+.notice{background:var(--orange-wash);border-color:#ffc9ae;border-left-color:var(--orange)}
+.favorite-btn.active{color:var(--orange);background:var(--orange-soft);border-color:#ffc2a6}
+@media(max-width:700px){header{padding:24px 18px}}
+
+.tool-topbar{max-width:1400px;margin:0 auto 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.tool-brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:.04em}.tool-mark{width:40px;height:40px;border:2px solid rgba(255,255,255,.65);border-radius:10px;display:grid;place-items:center;font-size:13px}.tool-home{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);padding:8px 13px;border-radius:8px;background:rgba(255,255,255,.08)}.tool-home:hover{background:var(--orange);border-color:var(--orange)}
+
+/* =========================================================
+   STANDARD FTI HEADER
+========================================================= */
+.fti-header{color:#fff;background:linear-gradient(135deg,#111820 0%,#25313b 68%,#7a2c0b 100%);border-bottom:4px solid #ff4f00;padding:0!important}
+.fti-header .fti-header-inner{max-width:1400px;margin:0 auto;padding:18px 24px 28px}
+.fti-header .fti-topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.13)}
+.fti-header .fti-brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.04em}
+.fti-header .fti-mark{width:42px;height:42px;border:2px solid rgba(255,255,255,.65);border-radius:10px;display:grid;place-items:center;font-size:13px}
+.fti-header .fti-home{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.38);padding:8px 13px;border-radius:8px;background:rgba(255,255,255,.08);font-weight:600}
+.fti-header .fti-home:hover,.fti-header .fti-home:focus-visible{background:#ff4f00;border-color:#ff4f00;color:#fff}
+.fti-header .fti-hero{padding-top:22px}
+.fti-header .fti-eyebrow{margin:0 0 7px;color:#ffb28f;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.fti-header .fti-title{margin:0;font-size:clamp(1.8rem,3.4vw,2.65rem);line-height:1.1;letter-spacing:-.025em;color:#fff}
+.fti-header .fti-subtitle{max-width:900px;margin:9px 0 0;color:#e8edf1;font-size:1.02rem;line-height:1.5}
+@media(max-width:650px){.fti-header .fti-header-inner{padding:16px 16px 24px}.fti-header .fti-topbar{align-items:flex-start;flex-direction:column;gap:10px}.fti-header .fti-home{font-size:.86rem}}
 </style>
 </head>
+
 <body>
+
 <header class="fti-header">
   <div class="fti-header-inner">
     <div class="fti-topbar">
@@ -151,16 +630,1112 @@ p {
     <div class="fti-hero">
       <div class="fti-eyebrow">ARINC 429</div>
       <h1 class="fti-title">ARINC 429 Data Conversion Map</h1>
-      <p class="fti-subtitle">TTC and ACRA data conversion reference.</p>
+      <p class="fti-subtitle">Graphical mapping of a raw ARINC 429 word into Curtiss-Wright data representations. This is used when setting up Curtiss-Wright BIM-429, MBIM-429, KAD/ABM/103, and AXN/ABM/401 cards.</p>
     </div>
   </div>
 </header>
+
 <main>
-  <section class="notice-card" aria-labelledby="temporary-title">
-    <div class="status-icon" aria-hidden="true">!</div>
-    <h2 id="temporary-title">Temporarily Unavailable</h2>
-    <p>This tool is temporarily unavailable. Please check back later.</p>
-  </section>
+
+<section class="card">
+    <h2>Source ARINC Word</h2>
+
+    <p class="description">
+        Enter a 32-bit ARINC word in hexadecimal, or click any bit
+        in the graphical conversion below.
+    </p>
+
+    <div class="inputs">
+        <input
+            id="word"
+            value="E13880C1"
+            maxlength="10"
+            aria-label="ARINC word in hexadecimal">
+
+        <button id="loadWordButton" type="button">
+            Load Word
+        </button>
+    </div>
+
+    <div id="errorBox" class="error"></div>
+
+    <div class="summary">
+        <div class="summary-box">
+            <small>ARINC Word</small>
+            <strong id="arincOut">--</strong>
+        </div>
+
+        <div class="summary-box">
+            <small>SDI</small>
+            <strong id="sdiOut">--</strong>
+        </div>
+
+        <div class="summary-box">
+            <small>Data 29:11</small>
+            <strong id="dataOut">--</strong>
+        </div>
+
+        <div class="summary-box">
+            <small>SSM</small>
+            <strong id="ssmOut">--</strong>
+        </div>
+
+        <div class="summary-box">
+            <small>Parity</small>
+            <strong id="parityOut">--</strong>
+        </div>
+    </div>
+</section>
+
+<section class="card">
+    <h2>Graphical Conversion</h2>
+
+    <p class="description">
+        Hover over a captured bit to highlight its conversion path.
+        Every bit box in the rows below are clickable.
+        Mapped bits remain synchronized across representations.
+    </p>
+
+    <div class="legend">
+        <span><i class="label"></i>Label</span>
+        <span><i class="sdi"></i>SDI</span>
+        <span><i class="data"></i>Data</span>
+        <span><i class="ssm"></i>SSM</span>
+        <span><i class="parity"></i>Parity</span>
+        <span><i class="status"></i>Status</span>
+        <span><i class="bus"></i>Bus</span>
+        <span><i class="time"></i>High Time</span>
+    </div>
+
+    <div class="scroll">
+        <div class="diagram">
+
+            <div class="title-row">
+                <b>ARINC 429</b>
+                <span>A32 → A1</span>
+            </div>
+
+            <div id="arincBim" class="word32"></div>
+
+            <div class="uncaptured">
+                ARINC A8:A1 are Label bits and are not included in the
+                BIM-429 and MBIM-429 data field shown below.
+            </div>
+
+            <div class="spacer">
+                <svg
+                    id="bimLines"
+                    class="mapping-svg"
+                    aria-hidden="true">
+                </svg>
+            </div>
+
+            <div class="title-row">
+                <b>Curtiss-Wright BIM-429 and MBIM-429 16 BPW: Most Significant Data + Residual Data 1</b>
+                <span>D23 → D0, then ST OV H7 → H2</span>
+            </div>
+
+            <div id="bim" class="word32"></div>
+
+            <div class="note">
+                <strong>Curtiss-Wright BIM-429 and MBIM-429 mapping:</strong>
+                D23:D0 carry the mapped ARINC data. ST, OV, and H7:H2
+                are independent Curtiss-Wright BIM-429 and MBIM-429 fields and can be toggled directly.
+            </div>
+
+            <div style="height:35px"></div>
+
+            <div class="title-row">
+                <b>ARINC 429</b>
+                <span>A32 → A1</span>
+            </div>
+
+            <div id="arincAbm" class="word32"></div>
+
+            <div class="uncaptured">
+                ARINC A8:A1 are Label bits and are not captured in
+                MessageDataStyleA.
+            </div>
+
+            <div class="spacer">
+                <svg
+                    id="abmLines"
+                    class="mapping-svg"
+                    aria-hidden="true">
+                </svg>
+            </div>
+
+            <div class="title-row">
+                <b>KAD/ABM/103 and AXN/ABM/401 MessageDataStyleA</b>
+                <span>R31 → R0</span>
+            </div>
+
+            <div id="abm" class="word32"></div>
+
+            <div class="note">
+                <strong>Curtiss-Wright KAD/ABM/103 and AXN/ABM/401 abbreviations:</strong>
+                EM = Empty, ST = Stale, SK = Skipped, and B5:B1 are
+                the five Bus bits. EM, ST, and SK are controlled only
+                through the graphical bits. The Bus can be changed either
+                by clicking B5:B1 or by entering its decimal value below.
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="card">
+    <h2>Generated Values</h2>
+
+    <div class="outputs">
+        <div class="output">
+            <small>BIM-429 and MBIM-429 32-bit value: D23:D0 + ST/OV/H7:H2</small>
+            <strong id="bimValue">--</strong>
+        </div>
+
+        <div class="output">
+            <small>KAD/ABM/103 and AXN/ABM/401 MessageDataStyleA R31:R0</small>
+            <strong id="abmValue">--</strong>
+        </div>
+    </div>
+
+    <div class="bus-control">
+        <label for="bus">
+            KAD/ABM/103 and AXN/ABM/401 Bus R5:R1
+            <input
+                id="bus"
+                type="number"
+                min="0"
+                max="31"
+                step="1"
+                value="0">
+        </label>
+    </div>
+</section>
+
+<section class="card">
+    <h2>Bit Mapping Reference</h2>
+
+    <p class="description">
+        Select any row to highlight the corresponding mapping above.
+    </p>
+
+    <div class="mapping-table-legend">
+        <span class="function-label">Label</span>
+        <span class="function-sdi">SDI</span>
+        <span class="function-data">Data</span>
+        <span class="function-ssm">SSM</span>
+        <span class="function-parity">Parity</span>
+    </div>
+
+    <div class="mapping-table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ARINC Bit</th>
+                    <th>ARINC Function</th>
+                    <th>BIM-429 and MBIM-429 Bit</th>
+                    <th>KAD/ABM/103 and AXN/ABM/401 Bit</th>
+                </tr>
+            </thead>
+
+            <tbody id="referenceBody"></tbody>
+        </table>
+    </div>
+</section>
+
 </main>
+
+<script>
+"use strict";
+
+/* =========================================================
+   STATE
+========================================================= */
+
+let word = 0;
+let selectedArincBit = null;
+
+const bimExtra = {
+    ST: 0,
+    OV: 0,
+    H7: 0,
+    H6: 0,
+    H5: 0,
+    H4: 0,
+    H3: 0,
+    H2: 0
+};
+
+const abmExtra = {
+    EM: 0,
+    ST: 0,
+    SK: 0
+};
+
+/* =========================================================
+   ARINC MAPPING
+========================================================= */
+
+const map = {};
+
+for (let bitNumber = 1; bitNumber <= 8; bitNumber++) {
+    map[bitNumber] = {
+        name: "Label",
+        type: "label",
+        bim: null,
+        abm: null
+    };
+}
+
+map[9] = {
+    name: "SDI 1",
+    type: "sdi",
+    bim: 3,
+    abm: 9
+};
+
+map[10] = {
+    name: "SDI 2",
+    type: "sdi",
+    bim: 4,
+    abm: 10
+};
+
+for (let bitNumber = 11; bitNumber <= 28; bitNumber++) {
+    map[bitNumber] = {
+        name: "Data",
+        type: "data",
+        bim: bitNumber - 6,
+        abm: bitNumber
+    };
+}
+
+map[29] = {
+    name: "Data / Sign",
+    type: "data",
+    bim: 23,
+    abm: 29
+};
+
+map[30] = {
+    name: "SSM 1",
+    type: "ssm",
+    bim: 1,
+    abm: 30
+};
+
+map[31] = {
+    name: "SSM 2",
+    type: "ssm",
+    bim: 2,
+    abm: 31
+};
+
+map[32] = {
+    name: "Parity",
+    type: "parity",
+    bim: 0,
+    abm: 0
+};
+
+/* =========================================================
+   BASIC FUNCTIONS
+========================================================= */
+
+function getArincBit(bitNumber) {
+    return (word >>> (bitNumber - 1)) & 1;
+}
+
+function clampBus(value) {
+    if (!Number.isFinite(value)) {
+        return 0;
+    }
+
+    return Math.max(0, Math.min(31, Math.trunc(value)));
+}
+
+function getBusValue() {
+    const busInput = document.getElementById("bus");
+    const bus = clampBus(Number(busInput.value));
+
+    busInput.value = String(bus);
+
+    return bus;
+}
+
+function showError(message) {
+    const errorBox = document.getElementById("errorBox");
+
+    errorBox.textContent = message;
+    errorBox.style.display = "block";
+}
+
+function hideError() {
+    document.getElementById("errorBox").style.display = "none";
+}
+
+/* =========================================================
+   WORD INPUT
+========================================================= */
+
+function readWord() {
+    hideError();
+
+    let text = document
+        .getElementById("word")
+        .value
+        .trim()
+        .replace(/^0x/i, "")
+        .replace(/[\s_]/g, "");
+
+    if (!/^[0-9a-fA-F]{1,8}$/.test(text)) {
+        showError("Enter no more than eight hexadecimal digits.");
+        return;
+    }
+
+    word = parseInt(text, 16) >>> 0;
+
+    render();
+}
+
+function toggleArincBit(bitNumber) {
+    const mask = Math.pow(2, bitNumber - 1) >>> 0;
+
+    word = (word ^ mask) >>> 0;
+    selectedArincBit = bitNumber;
+
+    render();
+}
+
+/* =========================================================
+   BIT BOX
+========================================================= */
+
+function createBitBox(options) {
+    const element = document.createElement("div");
+
+    element.className =
+        "bit " +
+        options.type +
+        (options.value === 1 ? " one" : "") +
+        (options.clickable ? " clickable" : "");
+
+    if (options.displayBit !== undefined) {
+        element.dataset.bit = String(options.displayBit);
+    }
+
+    if (options.arincBit !== null && options.arincBit !== undefined) {
+        element.dataset.source = String(options.arincBit);
+    }
+
+    element.innerHTML =
+        "<div class='bit-name'>" +
+        options.name +
+        "</div>" +
+        "<div class='bit-value'>" +
+        options.value +
+        "</div>";
+
+    element.title = options.title || "";
+
+    if (options.clickable && typeof options.onClick === "function") {
+        element.addEventListener("click", options.onClick);
+    }
+
+    if (options.arincBit !== null && options.arincBit !== undefined) {
+        element.addEventListener("mouseenter", function () {
+            highlightMapping(options.arincBit);
+        });
+
+        element.addEventListener("mouseleave", function () {
+            highlightMapping(selectedArincBit);
+        });
+    }
+
+    return element;
+}
+
+/* =========================================================
+   ARINC ROWS
+========================================================= */
+
+function renderArincRow(containerId) {
+    const container = document.getElementById(containerId);
+
+    container.innerHTML = "";
+
+    for (let bitNumber = 32; bitNumber >= 1; bitNumber--) {
+        container.appendChild(
+            createBitBox({
+                name: "A" + bitNumber,
+                value: getArincBit(bitNumber),
+                type: map[bitNumber].type,
+                clickable: true,
+                displayBit: bitNumber,
+                arincBit: bitNumber,
+                title:
+                    "Click to toggle ARINC A" +
+                    bitNumber +
+                    " (" +
+                    map[bitNumber].name +
+                    ")",
+                onClick: function () {
+                    toggleArincBit(bitNumber);
+                }
+            })
+        );
+    }
+}
+
+/* =========================================================
+   Curtiss-Wright BIM-429/MBIM-429
+========================================================= */
+
+function getBimReverseMap() {
+    const reverse = {};
+
+    Object.keys(map).forEach(function (key) {
+        const arincBit = Number(key);
+        const bimBit = map[arincBit].bim;
+
+        if (bimBit !== null) {
+            reverse[bimBit] = arincBit;
+        }
+    });
+
+    return reverse;
+}
+
+function buildBimDataValue() {
+    let value = 0;
+
+    Object.keys(map).forEach(function (key) {
+        const arincBit = Number(key);
+        const bimBit = map[arincBit].bim;
+
+        if (bimBit !== null && getArincBit(arincBit) === 1) {
+            value += Math.pow(2, bimBit);
+        }
+    });
+
+    return value >>> 0;
+}
+
+function buildBimExtraByte() {
+    const order = [
+        "ST",
+        "OV",
+        "H7",
+        "H6",
+        "H5",
+        "H4",
+        "H3",
+        "H2"
+    ];
+
+    let value = 0;
+
+    order.forEach(function (name, index) {
+        value |= bimExtra[name] << (7 - index);
+    });
+
+    return value;
+}
+
+function buildFullBimValue() {
+    return (
+        buildBimDataValue() * 256 +
+        buildBimExtraByte()
+    ) >>> 0;
+}
+
+function toggleBimExtra(name) {
+    bimExtra[name] ^= 1;
+    render();
+}
+
+function renderBimRow() {
+    const container = document.getElementById("bim");
+    const reverse = getBimReverseMap();
+
+    container.innerHTML = "";
+
+    for (let bimBit = 23; bimBit >= 0; bimBit--) {
+        const arincBit = reverse[bimBit];
+
+        container.appendChild(
+            createBitBox({
+                name: "D" + bimBit,
+                value: getArincBit(arincBit),
+                type: map[arincBit].type,
+                clickable: true,
+                displayBit: bimBit,
+                arincBit: arincBit,
+                title:
+                    "Click to toggle Curtiss-Wright BIM-429/MBIM-429 D" +
+                    bimBit +
+                    " and mapped ARINC A" +
+                    arincBit,
+                onClick: function () {
+                    toggleArincBit(arincBit);
+                }
+            })
+        );
+    }
+
+    const extraFields = [
+        { name: "ST", type: "status" },
+        { name: "OV", type: "status" },
+        { name: "H7", type: "time" },
+        { name: "H6", type: "time" },
+        { name: "H5", type: "time" },
+        { name: "H4", type: "time" },
+        { name: "H3", type: "time" },
+        { name: "H2", type: "time" }
+    ];
+
+    extraFields.forEach(function (field) {
+        container.appendChild(
+            createBitBox({
+                name: field.name,
+                value: bimExtra[field.name],
+                type: field.type,
+                clickable: true,
+                arincBit: null,
+                title: "Click to toggle Curtiss-Wright BIM-429/MBIM-429 " + field.name,
+                onClick: function () {
+                    toggleBimExtra(field.name);
+                }
+            })
+        );
+    });
+}
+
+/* =========================================================
+   Curtiss-Wright KAD/ABM/103 and AXN/ABM/401
+========================================================= */
+
+function getAbmSettings() {
+    return {
+        bus: getBusValue(),
+        empty: abmExtra.EM,
+        stale: abmExtra.ST,
+        skipped: abmExtra.SK
+    };
+}
+
+function getAbmBit(registerBit) {
+    const settings = getAbmSettings();
+
+    if (registerBit === 0) {
+        return getArincBit(32);
+    }
+
+    if (registerBit >= 1 && registerBit <= 5) {
+        return (settings.bus >>> (registerBit - 1)) & 1;
+    }
+
+    if (registerBit === 6) {
+        return settings.skipped;
+    }
+
+    if (registerBit === 7) {
+        return settings.stale;
+    }
+
+    if (registerBit === 8) {
+        return settings.empty;
+    }
+
+    return getArincBit(registerBit);
+}
+
+function buildAbmValue() {
+    const settings = getAbmSettings();
+    let value = 0;
+
+    for (let registerBit = 9; registerBit <= 31; registerBit++) {
+        if (getArincBit(registerBit) === 1) {
+            value += Math.pow(2, registerBit);
+        }
+    }
+
+    if (settings.empty === 1) {
+        value += Math.pow(2, 8);
+    }
+
+    if (settings.stale === 1) {
+        value += Math.pow(2, 7);
+    }
+
+    if (settings.skipped === 1) {
+        value += Math.pow(2, 6);
+    }
+
+    value += settings.bus << 1;
+
+    if (getArincBit(32) === 1) {
+        value += 1;
+    }
+
+    return value >>> 0;
+}
+
+function toggleAbmSupplement(registerBit) {
+    const bus = getBusValue();
+
+    if (registerBit === 8) {
+        abmExtra.EM ^= 1;
+    }
+
+    else if (registerBit === 7) {
+        abmExtra.ST ^= 1;
+    }
+
+    else if (registerBit === 6) {
+        abmExtra.SK ^= 1;
+    }
+
+    else if (registerBit >= 1 && registerBit <= 5) {
+        const mask = 1 << (registerBit - 1);
+
+        document.getElementById("bus").value =
+            String(bus ^ mask);
+    }
+
+    render();
+}
+
+function renderAbmRow() {
+    const container = document.getElementById("abm");
+
+    container.innerHTML = "";
+
+    for (let registerBit = 31; registerBit >= 0; registerBit--) {
+        let name = "R" + registerBit;
+        let type;
+        let arincBit = null;
+        let onClick;
+        let title;
+
+        if (registerBit === 0) {
+            type = "parity";
+            arincBit = 32;
+
+            onClick = function () {
+                toggleArincBit(32);
+            };
+
+            title = "Click to toggle Curtiss-Wright KAD/ABM/103 and AXN/ABM/401 R0 and ARINC parity A32";
+        }
+
+        else if (registerBit >= 1 && registerBit <= 5) {
+            name = "B" + registerBit;
+            type = "bus";
+
+            onClick = function () {
+                toggleAbmSupplement(registerBit);
+            };
+
+            title = "Click to toggle Curtiss-Wright KAD/ABM/103 and AXN/ABM/401 Bus bit " + name;
+        }
+
+        else if (registerBit === 6) {
+            name = "SK";
+            type = "status";
+
+            onClick = function () {
+                toggleAbmSupplement(6);
+            };
+
+            title = "Click to toggle Curtiss-Wright KAD/ABM/103 and AXN/ABM/401 Skipped";
+        }
+
+        else if (registerBit === 7) {
+            name = "ST";
+            type = "status";
+
+            onClick = function () {
+                toggleAbmSupplement(7);
+            };
+
+            title = "Click to toggle Curtiss-Wright KAD/ABM/103 and AXN/ABM/401 Stale";
+        }
+
+        else if (registerBit === 8) {
+            name = "EM";
+            type = "status";
+
+            onClick = function () {
+                toggleAbmSupplement(8);
+            };
+
+            title = "Click to toggle Curtiss-Wright KAD/ABM/103 and AXN/ABM/401 Empty";
+        }
+
+        else {
+            type = map[registerBit].type;
+            arincBit = registerBit;
+
+            onClick = function () {
+                toggleArincBit(registerBit);
+            };
+
+            title =
+                "Click to toggle Curtiss-Wright KAD/ABM/103 and AXN/ABM/401 R" +
+                registerBit +
+                " and mapped ARINC A" +
+                registerBit;
+        }
+
+        container.appendChild(
+            createBitBox({
+                name: name,
+                value: getAbmBit(registerBit),
+                type: type,
+                clickable: true,
+                displayBit: registerBit,
+                arincBit: arincBit,
+                title: title,
+                onClick: onClick
+            })
+        );
+    }
+}
+
+/* =========================================================
+   MAPPING LINES
+========================================================= */
+
+function getAbmReverseMap() {
+    const reverse = {};
+
+    Object.keys(map).forEach(function (key) {
+        const arincBit = Number(key);
+        const abmBit = map[arincBit].abm;
+
+        if (abmBit !== null) {
+            reverse[abmBit] = arincBit;
+        }
+    });
+
+    return reverse;
+}
+
+function drawMappings(svgId, sourceId, targetId, lookup) {
+    const svg = document.getElementById(svgId);
+    const svgRect = svg.getBoundingClientRect();
+
+    svg.innerHTML = "";
+    svg.setAttribute(
+        "viewBox",
+        "0 0 " + svgRect.width + " " + svgRect.height
+    );
+
+    Object.keys(lookup).forEach(function (targetBitText) {
+        const targetBit = Number(targetBitText);
+        const arincBit = lookup[targetBit];
+
+        const source = document.querySelector(
+            "#" + sourceId + " [data-bit='" + arincBit + "']"
+        );
+
+        const target = document.querySelector(
+            "#" + targetId + " [data-bit='" + targetBit + "']"
+        );
+
+        if (!source || !target) {
+            return;
+        }
+
+        const sourceRect = source.getBoundingClientRect();
+        const targetRect = target.getBoundingClientRect();
+
+        const x1 =
+            sourceRect.left -
+            svgRect.left +
+            sourceRect.width / 2;
+
+        const y1 =
+            sourceRect.bottom -
+            svgRect.top;
+
+        const x2 =
+            targetRect.left -
+            svgRect.left +
+            targetRect.width / 2;
+
+        const y2 =
+            targetRect.top -
+            svgRect.top;
+
+        const middleY = (y1 + y2) / 2;
+
+        const path = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "path"
+        );
+
+        path.setAttribute(
+            "d",
+            "M " + x1 + " " + y1 +
+            " C " + x1 + " " + middleY +
+            ", " + x2 + " " + middleY +
+            ", " + x2 + " " + y2
+        );
+
+        path.setAttribute("class", map[arincBit].type);
+        path.dataset.source = String(arincBit);
+
+        svg.appendChild(path);
+    });
+}
+
+function drawAllMappings() {
+    drawMappings(
+        "bimLines",
+        "arincBim",
+        "bim",
+        getBimReverseMap()
+    );
+
+    drawMappings(
+        "abmLines",
+        "arincAbm",
+        "abm",
+        getAbmReverseMap()
+    );
+
+    highlightMapping(selectedArincBit);
+}
+
+/* =========================================================
+   HIGHLIGHTING
+========================================================= */
+
+function highlightMapping(arincBit) {
+    document
+        .querySelectorAll(".bit.selected")
+        .forEach(function (element) {
+            element.classList.remove("selected");
+        });
+
+    document
+        .querySelectorAll(".mapping-svg path.active")
+        .forEach(function (element) {
+            element.classList.remove("active");
+        });
+
+    if (arincBit === null || arincBit === undefined) {
+        return;
+    }
+
+    document
+        .querySelectorAll(
+            ".bit[data-source='" + arincBit + "']," +
+            "#arincBim .bit[data-bit='" + arincBit + "']," +
+            "#arincAbm .bit[data-bit='" + arincBit + "']"
+        )
+        .forEach(function (element) {
+            element.classList.add("selected");
+        });
+
+    document
+        .querySelectorAll(
+            ".mapping-svg path[data-source='" + arincBit + "']"
+        )
+        .forEach(function (element) {
+            element.classList.add("active");
+        });
+}
+
+/* =========================================================
+   REFERENCE TABLE
+========================================================= */
+
+function renderReferenceTable() {
+    const body = document.getElementById("referenceBody");
+
+    body.innerHTML = "";
+
+    for (let arincBit = 1; arincBit <= 32; arincBit++) {
+        const item = map[arincBit];
+        const row = document.createElement("tr");
+
+        row.dataset.arincBit = String(arincBit);
+
+        const bimContent =
+            item.bim === null
+                ? "<span class='not-captured'>Not Captured</span>"
+                : "<span class='bit-badge bim-badge'>D" +
+                  item.bim +
+                  "</span>";
+
+        const abmContent =
+            item.abm === null
+                ? "<span class='not-captured'>Not Captured</span>"
+                : "<span class='bit-badge abm-badge'>R" +
+                  item.abm +
+                  "</span>";
+
+        row.innerHTML =
+            "<td class='mapping-bit-number'>" +
+            arincBit +
+            "</td>" +
+
+            "<td>" +
+            "<span class='function-badge function-" +
+            item.type +
+            "'>" +
+            item.name +
+            "</span>" +
+            "</td>" +
+
+            "<td>" +
+            bimContent +
+            "</td>" +
+
+            "<td>" +
+            abmContent +
+            "</td>";
+
+        row.addEventListener("click", function () {
+            selectedArincBit = arincBit;
+
+            document
+                .querySelectorAll(".mapping-row-selected")
+                .forEach(function (element) {
+                    element.classList.remove(
+                        "mapping-row-selected"
+                    );
+                });
+
+            row.classList.add("mapping-row-selected");
+
+            highlightMapping(arincBit);
+        });
+
+        body.appendChild(row);
+    }
+
+    if (selectedArincBit !== null) {
+        const selectedRow = body.querySelector(
+            "tr[data-arinc-bit='" +
+            selectedArincBit +
+            "']"
+        );
+
+        if (selectedRow) {
+            selectedRow.classList.add(
+                "mapping-row-selected"
+            );
+        }
+    }
+}
+
+/* =========================================================
+   GENERATED VALUES
+========================================================= */
+
+function updateGeneratedValues() {
+    const hexWord = word
+        .toString(16)
+        .toUpperCase()
+        .padStart(8, "0");
+
+    document.getElementById("word").value = hexWord;
+    document.getElementById("arincOut").textContent =
+        "0x" + hexWord;
+
+    document.getElementById("sdiOut").textContent =
+        String(getArincBit(10)) +
+        String(getArincBit(9));
+
+    let dataValue = 0;
+
+    for (let bitNumber = 11; bitNumber <= 29; bitNumber++) {
+        dataValue +=
+            getArincBit(bitNumber) *
+            Math.pow(2, bitNumber - 11);
+    }
+
+    document.getElementById("dataOut").textContent =
+        "0x" +
+        dataValue
+            .toString(16)
+            .toUpperCase()
+            .padStart(5, "0");
+
+    document.getElementById("ssmOut").textContent =
+        String(getArincBit(31)) +
+        String(getArincBit(30));
+
+    document.getElementById("parityOut").textContent =
+        String(getArincBit(32));
+
+    document.getElementById("bimValue").textContent =
+        "0x" +
+        buildFullBimValue()
+            .toString(16)
+            .toUpperCase()
+            .padStart(8, "0");
+
+    document.getElementById("abmValue").textContent =
+        "0x" +
+        buildAbmValue()
+            .toString(16)
+            .toUpperCase()
+            .padStart(8, "0");
+}
+
+/* =========================================================
+   RENDER
+========================================================= */
+
+function render() {
+    renderArincRow("arincBim");
+    renderBimRow();
+
+    renderArincRow("arincAbm");
+    renderAbmRow();
+
+    updateGeneratedValues();
+    renderReferenceTable();
+
+    requestAnimationFrame(drawAllMappings);
+}
+
+/* =========================================================
+   EVENTS
+========================================================= */
+
+document
+    .getElementById("loadWordButton")
+    .addEventListener("click", readWord);
+
+document
+    .getElementById("word")
+    .addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+            readWord();
+        }
+    });
+
+document
+    .getElementById("bus")
+    .addEventListener("input", render);
+
+window.addEventListener("resize", function () {
+    requestAnimationFrame(drawAllMappings);
+});
+
+/* =========================================================
+   INITIALIZE
+========================================================= */
+
+readWord();
+</script>
+
 </body>
 </html>
