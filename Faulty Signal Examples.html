@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faulty Signal Examples | FTI Engineering Tools</title>
+<style>
+:root {
+  --orange:#FF4F00; --orange-hover:#DB4300; --orange-light:#FF6A1A; --orange-soft:#FFF1E9; --orange-wash:#FFF8F4;
+  --charcoal:#111820; --charcoal-2:#1B2630; --bg:#F4F6F8; --card:#FFFFFF; --text:#202A33; --muted:#66717C;
+  --border:#D8DEE4; --focus:rgba(255,79,0,.25); --shadow:0 5px 18px rgba(17,24,32,.08); --shadow-hover:0 12px 28px rgba(17,24,32,.14);
+  --green:#247A4B; --green-soft:#EDF8F1; --amber:#A76400; --amber-soft:#FFF7E8; --red:#B42318; --red-soft:#FFF1F0;
+}
+*{box-sizing:border-box} html{color-scheme:light} body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Arial,sans-serif;line-height:1.45}
+button,input,select{font:inherit} a{color:inherit}.mono{font-family:Consolas,"Courier New",monospace}
+.site-header{background:linear-gradient(135deg,#111820 0%,#25313B 68%,#7A2C0B 100%);color:#fff;border-bottom:4px solid var(--orange)}
+.header-inner{max-width:1400px;margin:auto;padding:18px 22px 27px}.top-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.16)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:650}.brand-mark{width:42px;height:42px;border:1px solid rgba(255,255,255,.62);border-radius:10px;display:grid;place-items:center;font-weight:800;letter-spacing:.04em}
+.back-link{padding:8px 13px;border:1px solid rgba(255,255,255,.35);border-radius:8px;background:rgba(255,255,255,.08);text-decoration:none;font-weight:650;transition:.16s ease}.back-link:hover,.back-link:focus-visible{background:var(--orange);border-color:var(--orange);outline:none}
+.identity{padding-top:22px}.eyebrow{margin:0 0 5px;color:#FFB08C;font-size:.76rem;font-weight:750;letter-spacing:.15em;text-transform:uppercase}.identity h1{margin:0;font-size:clamp(1.8rem,3.4vw,2.65rem);line-height:1.12}.description{margin:9px 0 0;max-width:900px;color:#D2D8DE;font-size:1rem}
+.workspace{max-width:1400px;margin:auto;padding:22px}.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;box-shadow:var(--shadow);margin-bottom:20px}.card h2,.card h3{color:var(--charcoal);margin-top:0}.card h2{font-size:1.25rem;margin-bottom:5px}.subtext{color:var(--muted);margin:0 0 17px}
+.control-grid{display:grid;grid-template-columns:repeat(5,minmax(145px,1fr));gap:14px;align-items:end}.field label{display:block;font-size:.82rem;font-weight:650;margin-bottom:5px}.field input,.field select{width:100%;height:39px;border:1px solid var(--border);border-radius:7px;background:#fff;padding:7px 9px;color:var(--text)}.field input:focus,.field select:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px var(--focus)}
+.actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.btn{min-height:39px;border-radius:7px;padding:8px 14px;border:1px solid transparent;cursor:pointer;font-weight:650}.btn-primary{background:var(--orange);color:#fff}.btn-primary:hover{background:var(--orange-hover)}.btn-secondary{background:#EEF1F4;border-color:var(--border);color:var(--charcoal)}.btn-secondary:hover{background:#E4E9ED}.btn:focus-visible,.chip:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.note{border-left:4px solid var(--orange);background:var(--orange-wash);padding:12px 14px;border-radius:0 8px 8px 0;margin-top:17px;font-size:.92rem}.status-line{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 15px}.legend{display:flex;gap:14px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:.82rem}.legend-item{display:flex;align-items:center;gap:6px}.swatch{width:18px;height:3px;background:var(--orange)}.swatch.ref{background:#8A949E;border-top:1px dashed #8A949E}.swatch.bad{background:var(--red)}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.chip{border:1px solid var(--border);background:#F4F6F8;color:var(--charcoal);padding:6px 10px;border-radius:999px;cursor:pointer;font-size:.82rem;font-weight:650}.chip.active{background:var(--orange);border-color:var(--orange);color:#fff}
+.signal-list{display:grid;gap:16px}.signal-row{border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#fff;transition:box-shadow .16s ease}.signal-row:hover{box-shadow:var(--shadow-hover)}.signal-row.hidden{display:none}.signal-grid{display:grid;grid-template-columns:minmax(245px,330px) minmax(630px,1fr)}
+.signal-info{padding:17px 18px;border-right:1px solid var(--border);background:linear-gradient(180deg,#fff,#FAFBFC)}.signal-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.signal-title{font-size:1.04rem;margin:0;color:var(--charcoal)}.signal-summary{font-size:.87rem;color:var(--muted);margin:8px 0 12px}.clues{margin:0;padding:0;list-style:none;font-size:.82rem}.clues li{margin:5px 0;padding-left:13px;position:relative}.clues li::before{content:"";position:absolute;left:0;top:.58em;width:5px;height:5px;border-radius:50%;background:var(--orange)}.clue-label{font-weight:700;color:var(--charcoal)}
+.plot-wrap{padding:12px 14px 10px;min-width:0}.plot-toolbar{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:0 2px 6px;font-size:.76rem;color:var(--muted)}.plot-value{font-family:Consolas,"Courier New",monospace;color:var(--charcoal);min-height:1em}.canvas-shell{position:relative;width:100%;height:205px}.canvas-shell canvas{display:block;width:100%;height:100%;border-radius:5px;touch-action:none}.canvas-shell canvas:focus{outline:3px solid var(--focus);outline-offset:1px}
+.empty-state{display:none;text-align:center;padding:30px;color:var(--muted);border:1px dashed var(--border);border-radius:10px}.empty-state.show{display:block}.footer{max-width:1400px;margin:0 auto;padding:4px 22px 24px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--border)}
+@media(max-width:1050px){.control-grid{grid-template-columns:repeat(3,1fr)}.signal-grid{grid-template-columns:280px minmax(600px,1fr)}.signal-row{overflow-x:auto}}
+@media(max-width:720px){.header-inner,.workspace{padding-left:15px;padding-right:15px}.top-row{align-items:flex-start;flex-direction:column}.back-link{align-self:stretch;text-align:center}.control-grid{grid-template-columns:1fr 1fr}.signal-grid{grid-template-columns:1fr;min-width:0}.signal-info{border-right:0;border-bottom:1px solid var(--border)}.plot-wrap{overflow-x:auto}.canvas-shell{min-width:650px}.status-line{align-items:flex-start;flex-direction:column}}
+@media(max-width:460px){.control-grid{grid-template-columns:1fr}.actions .btn{flex:1}.brand{font-size:.92rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+.compare-controls{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-bottom:20px}.compare-controls .field{min-width:220px}.overlay-shell{display:none;background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:20px;box-shadow:var(--shadow)}.overlay-shell.show{display:block}.overlay-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:8px}.overlay-head h2{margin:0;font-size:1.1rem}.overlay-legend{display:flex;gap:14px;color:var(--muted);font-size:.82rem}.overlay-key{display:flex;align-items:center;gap:6px}.overlay-line{width:20px;height:3px;background:var(--orange)}.overlay-line.two{background:#1677B8}.overlay-canvas{position:relative;height:280px}.overlay-canvas canvas{width:100%;height:100%;display:block}.compare-note{color:var(--muted);font-size:.84rem;margin:5px 0 0}
+
+.zoom-grid{display:grid;grid-template-columns:1fr 1fr auto auto;gap:12px;align-items:end;margin-top:15px}.zoom-status{color:var(--muted);font-size:.84rem;margin:9px 0 0}@media(max-width:720px){.zoom-grid{grid-template-columns:1fr 1fr}.zoom-grid .btn{width:100%}}@media(max-width:460px){.zoom-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="top-row">
+      <div class="brand"><div class="brand-mark" aria-hidden="true">FTI</div><span>Flight Test Instrumentation</span></div>
+      <a class="back-link" href="index.html">Back to FTI Tools</a>
+    </div>
+    <div class="identity">
+      <p class="eyebrow">Signal Analysis</p>
+      <h1>Faulty Signal Examples</h1>
+      <p class="description">Compare normal acquisition data with common sensor, wiring, conditioning, sampling, and electromagnetic-interference fault signatures.</p>
+    </div>
+  </div>
+</header>
+
+<main class="workspace">
+  <section class="card" aria-labelledby="controls-title">
+    <p class="eyebrow" style="color:var(--orange)">DISPLAY CONFIGURATION</p>
+    <h2 id="controls-title">Example Signal Settings</h2>
+    <p class="subtext">Adjust the common display values and regenerate all examples. These are illustrative signatures, not diagnostic pass/fail limits.</p>
+    <div class="control-grid">
+      <div class="field"><label for="center">Center value (counts)</label><input id="center" class="mono" type="number" min="0" max="65535" step="1" value="32768"></div>
+      <div class="field"><label for="amplitude">Nominal amplitude (counts)</label><input id="amplitude" class="mono" type="number" min="100" max="30000" step="100" value="8000"></div>
+      <div class="field"><label for="samples">Displayed samples</label><select id="samples"><option value="512">512</option><option value="1000" selected>1,000</option><option value="2048">2,048</option></select></div>
+      <div class="field"><label for="noise">Noise level (counts RMS)</label><input id="noise" class="mono" type="number" min="0" max="5000" step="10" value="180"></div>
+      <div class="field"><label for="speed">Playback speed</label><select id="speed"><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option><option value="4">4x</option></select></div>
+    </div>
+    <div class="actions" style="margin-top:15px">
+      <button class="btn btn-primary" id="regenerate">Regenerate Examples</button>
+      <button class="btn btn-secondary" id="play" aria-pressed="false">Play Cursor</button>
+      <button class="btn btn-secondary" id="reset">Reset Defaults</button>
+    </div>
+    <div class="zoom-grid" aria-label="Shared chart zoom controls">
+      <div class="field"><label for="zoomStart">Zoom start sample</label><input id="zoomStart" class="mono" type="number" min="0" step="1" value="0"></div>
+      <div class="field"><label for="zoomEnd">Zoom end sample</label><input id="zoomEnd" class="mono" type="number" min="1" step="1" value="999"></div>
+      <button class="btn btn-primary" id="applyZoom">Apply Zoom to All Charts</button>
+      <button class="btn btn-secondary" id="resetZoom">Reset Zoom</button>
+    </div>
+    <p id="zoomStatus" class="zoom-status">Showing the full sample range on all charts.</p>
+    <div id="validation" class="note" role="status">Assumption: a unipolar 16-bit acquisition system with a code range of <span class="mono">0 to 65,535 counts</span>. Plots are centered near midscale at <span class="mono">32,768 counts</span>.</div>
+  </section>
+
+
+
+  <section class="card" aria-labelledby="compare-title">
+    <p class="eyebrow" style="color:var(--orange)">CHART COMPARISON</p>
+    <h2 id="compare-title">Overlay Two Signal Examples</h2>
+    <p class="subtext">Select any two examples to plot them together using the same count and sample axes.</p>
+    <div class="compare-controls">
+      <div class="field"><label for="compareA">Signal 1</label><select id="compareA"></select></div>
+      <div class="field"><label for="compareB">Signal 2</label><select id="compareB"></select></div>
+      <button class="btn btn-primary" id="showOverlay">Show Overlay</button>
+      <button class="btn btn-secondary" id="hideOverlay">Clear Overlay</button>
+    </div>
+    <div id="overlayShell" class="overlay-shell">
+      <div class="overlay-head"><h2 id="overlayTitle">Signal Overlay</h2><div class="overlay-legend"><span class="overlay-key"><i class="overlay-line"></i><span id="legendA"></span></span><span class="overlay-key"><i class="overlay-line two"></i><span id="legendB"></span></span></div></div>
+      <div class="overlay-canvas"><canvas id="overlayCanvas" aria-label="Overlay comparison plot"></canvas></div>
+      <p class="compare-note">Both traces use the same generated data and display settings as their individual examples.</p>
+    </div>
+  </section>
+  <section id="signalList" class="signal-list" aria-label="Fault signal examples"></section>
+  <div id="emptyState" class="empty-state">No examples match the selected category.</div>
+</main>
+<footer class="footer">Flight Test Instrumentation Engineering Tools</footer>
+
+<script>
+"use strict";
+const FULL_SCALE=65535;
+const configs=[
+ {id:"normal",title:"Normal Signal",category:"baseline",badge:"Normal",tone:"normal",summary:"Stable sinusoidal measurement with low random acquisition noise.",recognize:"Smooth waveform, repeatable amplitude, small broadband noise.",causes:"Expected sensor and acquisition behavior.",fn:g=>wave(g,1.65,.00)},
+ {id:"drift",title:"Signal Drift",category:"sensor",badge:"Fault",tone:"fault",summary:"The normal waveform progressively shifts upward while retaining its general shape and amplitude.",recognize:"A gradual upward change in the signal baseline over time while the underlying waveform remains recognizable.",causes:"Thermal drift, sensor aging, bridge excitation or reference drift, or gradual zero shift.",fn:g=>wave(g,1.65,0.85)},
+ {id:"hardover",title:"Step Fault",category:"sensor",badge:"Fault",tone:"fault",summary:"An abrupt level change persists after a wiring or signal-chain event.",recognize:"Sharp discontinuity followed by a persistent change in signal offset or level.",causes:"Sudden resistance or voltage change, zero-offset shift, intermittent/open/short circuit, connector event, range or gain switching, or a failed conditioning stage.",fn:g=>stepFault(g)},
+ {id:"erratic",title:"Erratic / Intermittent Signal",category:"sensor",badge:"Fault",tone:"fault",summary:"Noise and excursions increase intermittently while the underlying input remains similar.",recognize:"Abrupt onset of increased noise and irregular excursions while the underlying signal remains visible.",causes:"Loose connector, chafed wire, intermittent shield, contaminated contact.",fn:g=>erratic(g)},
+ {id:"spikes",title:"Impulsive Spikes",category:"emi",badge:"Fault",tone:"fault",summary:"Brief, large excursions occur on isolated samples or short groups of samples.",recognize:"Narrow impulses much faster than the expected measurement dynamics.",causes:"Switching transients, contact bounce, ignition noise, data corruption, or intermittent high-impedance leakage/short-to-ground paths in strain-gage wiring or bridge circuits.",fn:g=>spikeFault(g)},
+ {id:"stuck",title:"Stuck Value / Frozen Channel",category:"conditioning",badge:"Fault",tone:"fault",summary:"The output stops updating and repeats the same digital value.",recognize:"Normal activity followed by an exactly constant code.",causes:"ADC/DAU update failure, stale packet, software hold, failed sensor output.",fn:g=>stuck(g)},
+ {id:"peakspike",title:"Peak-correlated Intermittent Spikes",category:"sensor",badge:"Fault",tone:"fault",summary:"Spiking becomes more severe near waveform peaks, where motion or voltage stress may be greatest.",recognize:"Intermittent spikes whose occurrence or magnitude correlates with particular portions of the waveform or operating condition.",causes:"Intermittent conductor or connection, poor crimp, flex-sensitive wiring, connector motion, or an input fault correlated with the measured condition.",fn:g=>peakSpikes(g)},
+ {id:"emi60",title:"Periodic EMI Riding on Signal",category:"emi",badge:"Fault",tone:"fault",summary:"A higher-frequency periodic component is superimposed on the desired waveform.",recognize:"Regular ripple or beat pattern with a stable interfering frequency.",causes:"Periodic electrical interference such as AC mains coupling, switching-power-supply noise, motor or pump interference, or inadequate shielding or grounding.",fn:g=>periodicEmi(g)},
+ {id:"missinglsb",title:"Lost LSBs / Coarse Quantization",category:"conditioning",badge:"Fault",tone:"fault",summary:"Severe loss or truncation of least-significant bits creates clearly visible coarse digital steps.",recognize:"Pronounced stair-step waveform with output codes restricted to large fixed increments rather than changing smoothly through the available digital codes.",causes:"ADC or digital-data fault, bit masking, data-packing error, or severe resolution truncation.",fn:g=>missingLsb(g)},
+ {id:"undersample",title:"Sample Rate Too Low / Aliasing",category:"sampling",badge:"Caution",tone:"caution",summary:"Too few samples represent the input waveform, producing a misleading apparent frequency or shape.",recognize:"Too few unique samples describe the waveform, producing a stepped, distorted, or apparently lower-frequency signal that does not represent the original input.",causes:"Sample rate insufficient for the signal bandwidth, violation of the Nyquist criterion, or an incorrect channel-rate configuration.",fn:g=>undersampled(g)},
+ {id:"clipping",title:"Clipping / Saturation",category:"conditioning",badge:"Fault",tone:"fault",summary:"Signal peaks flatten when the sensor, amplifier, or ADC reaches a limit.",recognize:"Repeated flat tops or bottoms at the same count value.",causes:"Incorrect range, excessive gain, over-range input, insufficient excitation headroom.",fn:g=>clipped(g)},
+ {id:"dropout",title:"Dropout / Invalid Substitution",category:"sampling",badge:"Fault",tone:"fault",summary:"Short intervals are replaced by zero, midscale, or a repeated fallback code.",recognize:"Rectangular gaps or substitutions with abrupt entry and recovery.",causes:"Packet loss, bus timeout, invalid-data handling, power interruption.",fn:g=>dropout(g)},
+ {id:"groundloop",title:"Low-frequency Interference / Baseline Modulation",category:"emi",badge:"Fault",tone:"fault",summary:"A slow unwanted oscillation changes the apparent baseline of the desired signal.",recognize:"Desired waveform rides on a slower periodic offset or hum envelope.",causes:"Ground-potential difference, shield termination issue, shared return impedance, power-supply ripple, coupled electrical interference, or sensor/reference-excitation modulation.",fn:g=>groundLoop(g)},
+ {id:"polarity",title:"Reversed Polarity",category:"sensor",badge:"Fault",tone:"fault",summary:"The channel responds in the opposite direction from the expected physical input.",recognize:"Correct general shape but inverted relative to a reference channel or maneuver.",causes:"Reversed signal leads, sign convention error, software scaling inversion.",fn:g=>polarity(g)},
+ {id:"gain",title:"Incorrect Gain / Scale Factor",category:"conditioning",badge:"Fault",tone:"fault",summary:"The waveform is valid in shape but its amplitude is too large or too small.",recognize:"Consistent proportional error across the operating range.",causes:"Wrong gain, calibration coefficient, bridge sensitivity, engineering-unit conversion.",fn:g=>gainError(g)}
+];
+let settings={center:32768,amplitude:8000,samples:1000,noise:180}; let zoom={start:0,end:999}; let plots=new Map(); let cursor=-1,playing=false,lastTime=0; const list=document.getElementById("signalList");
+function seeded(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+function gaussian(r){return (r()+r()+r()+r()+r()+r()-3)*1.414}
+function base(g,f=1.5){return g.c+g.a*Math.sin(2*Math.PI*f*g.t)}
+function wave(g,f,drift){return clamp(base(g,f)+g.a*drift*g.t+g.n*gaussian(g.r))}
+function stepFault(g){return clamp(g.c+g.a*.28*Math.sin(2*Math.PI*1.3*g.t)+(g.t>.52?g.a*1.45:0)+g.n*gaussian(g.r))}
+function erratic(g){let mul=(g.t>.48?5.8:1);return clamp(base(g,1.25)+g.n*mul*gaussian(g.r)+(g.t>.48?(g.r()-.5)*g.a*.5:0))}
+function spikeFault(g){let v=base(g,1.05)+g.n*gaussian(g.r);if(g.r()<.012)v+=(g.r()>.5?1:-1)*g.a*(.8+g.r()*1.7);return clamp(v)}
+function stuck(g){return g.t>.48?Math.round(g.c-g.a*.22):clamp(base(g,1.4)+g.n*gaussian(g.r))}
+function peakSpikes(g){let s=Math.sin(2*Math.PI*1.5*g.t),v=g.c+g.a*s+g.n*gaussian(g.r),p=Math.pow(Math.abs(s),7)*.13;if(g.r()<p)v+=(g.r()>.5?1:-1)*g.a*(.35+1.2*Math.abs(s));return clamp(v)}
+function periodicEmi(g){return clamp(base(g,1.15)+g.a*.16*Math.sin(2*Math.PI*18*g.t)+g.n*.45*gaussian(g.r))}
+function missingLsb(g){let raw=base(g,1.35)+g.n*.25*gaussian(g.r),step=2048;return clamp(Math.round(raw/step)*step)}
+function undersampled(g){let rate=15,index=Math.floor(g.t*rate),tt=index/rate;return clamp(g.c+g.a*Math.sin(2*Math.PI*8.4*tt)+g.n*.15*gaussian(g.r))}
+function clipped(g){let lo=g.c-g.a*.68,hi=g.c+g.a*.68;return Math.max(lo,Math.min(hi,base(g,1.45)*1.0+g.n*.3*gaussian(g.r)))}
+function dropout(g){if((g.t>.31&&g.t<.38)||(g.t>.69&&g.t<.73))return g.t<.5?0:g.c;return clamp(base(g,1.1)+g.n*gaussian(g.r))}
+function groundLoop(g){return clamp(base(g,4.0)*.45+g.a*.58*Math.sin(2*Math.PI*.65*g.t)+g.n*.5*gaussian(g.r)+g.c*.55)}
+function polarity(g){return clamp(g.c-g.a*Math.sin(2*Math.PI*1.5*g.t)+g.n*gaussian(g.r))}
+function gainError(g){return clamp(g.c+g.a*1.65*Math.sin(2*Math.PI*1.3*g.t)+g.n*gaussian(g.r))}
+function clamp(v){return Math.max(0,Math.min(FULL_SCALE,Math.round(v)))}
+function makeRows(){list.innerHTML="";configs.forEach(cfg=>{const article=document.createElement("article");article.className="signal-row";article.dataset.category=cfg.category;article.innerHTML=`<div class="signal-grid"><div class="signal-info"><div class="signal-head"><h3 class="signal-title">${cfg.title}</h3></div><p class="signal-summary">${cfg.summary}</p><ul class="clues"><li><span class="clue-label">Recognition:</span> ${cfg.recognize}</li><li><span class="clue-label">Possible causes:</span> ${cfg.causes}</li></ul></div><div class="plot-wrap"><div class="plot-toolbar"><span>16-bit raw counts vs. sample number</span><span class="plot-value" id="value-${cfg.id}">Move pointer over plot</span></div><div class="canvas-shell"><canvas id="plot-${cfg.id}" tabindex="0" aria-label="Interactive plot of ${cfg.title}"></canvas></div></div></div>`;list.appendChild(article);const canvas=article.querySelector("canvas");plots.set(cfg.id,{canvas,cfg,data:[]});attachPointer(canvas,cfg.id)});}
+function generate(){if(!readSettings())return;plots.forEach((p,idx)=>{const r=seeded(1009+idx*7919),data=[];for(let i=0;i<settings.samples;i++){data.push(p.cfg.fn({t:i/(settings.samples-1),i,c:settings.center,a:settings.amplitude,n:settings.noise,r}))}p.data=data;draw(p)});document.getElementById("validation").innerHTML=`Assumption: a unipolar 16-bit acquisition system with a code range of <span class="mono">0 to 65,535 counts</span>. Current examples use center <span class="mono">${fmt(settings.center)}</span>, amplitude <span class="mono">${fmt(settings.amplitude)}</span>, and noise <span class="mono">${fmt(settings.noise)} counts RMS</span>.`;}
+function readSettings(){const c=+document.getElementById("center").value,a=+document.getElementById("amplitude").value,n=+document.getElementById("noise").value,s=+document.getElementById("samples").value;const errors=[];if(!Number.isFinite(c)||c<0||c>FULL_SCALE)errors.push("Center must be 0 to 65,535 counts.");if(!Number.isFinite(a)||a<100||a>30000)errors.push("Amplitude must be 100 to 30,000 counts.");if(!Number.isFinite(n)||n<0||n>5000)errors.push("Noise must be 0 to 5,000 counts RMS.");if(c-a<0||c+a>FULL_SCALE)errors.push("Center ± amplitude should remain within the 16-bit range; reduce amplitude or move the center.");if(errors.length){const v=document.getElementById("validation");v.style.borderLeftColor="var(--red)";v.style.background="var(--red-soft)";v.innerHTML="<strong>Correct the settings:</strong> "+errors.join(" ");return false}document.getElementById("validation").style.cssText="";settings={center:c,amplitude:a,noise:n,samples:s};if(zoom.end>=s||zoom.start>=s-1){zoom={start:0,end:s-1};syncZoomInputs()}return true}
+function syncZoomInputs(){const zs=document.getElementById("zoomStart"),ze=document.getElementById("zoomEnd");zs.max=Math.max(0,settings.samples-2);ze.max=Math.max(1,settings.samples-1);zs.value=zoom.start;ze.value=zoom.end;document.getElementById("zoomStatus").textContent=zoom.start===0&&zoom.end===settings.samples-1?"Showing the full sample range on all charts.":`Showing samples ${fmt(zoom.start)} through ${fmt(zoom.end)} on all charts.`;}
+function redrawAll(){plots.forEach(p=>draw(p));if(document.getElementById("overlayShell").classList.contains("show"))drawOverlay();}
+function applyZoom(){const a=Math.round(+document.getElementById("zoomStart").value),b=Math.round(+document.getElementById("zoomEnd").value);if(!Number.isFinite(a)||!Number.isFinite(b)||a<0||b>=settings.samples||a>=b){document.getElementById("zoomStatus").textContent=`Enter a valid range from 0 to ${fmt(settings.samples-1)} with the start below the end.`;return}zoom={start:a,end:b};syncZoomInputs();redrawAll();}
+function fmt(v){return Math.round(v).toLocaleString("en-US")}
+function draw(p,hoverIndex=null){const canvas=p.canvas,rect=canvas.getBoundingClientRect(),dpr=Math.max(1,window.devicePixelRatio||1);if(canvas.width!==Math.round(rect.width*dpr)||canvas.height!==Math.round(rect.height*dpr)){canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr)}const ctx=canvas.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);const w=rect.width,h=rect.height,m={l:57,r:13,t:10,b:31},pw=w-m.l-m.r,ph=h-m.t-m.b;ctx.clearRect(0,0,w,h);ctx.fillStyle="#FBFCFD";ctx.fillRect(m.l,m.t,pw,ph);let spread=Math.max(settings.amplitude*2.1,4000),yMin=Math.max(0,settings.center-spread),yMax=Math.min(FULL_SCALE,settings.center+spread);if(p.cfg.id==="dropout")yMin=0;if(p.cfg.id==="clipping"||p.cfg.id==="gain")spread=settings.amplitude*2.4,yMin=Math.max(0,settings.center-spread),yMax=Math.min(FULL_SCALE,settings.center+spread);const z0=Math.max(0,zoom.start),z1=Math.min(p.data.length-1,zoom.end),X=i=>m.l+(i-z0)/(z1-z0)*pw,Y=v=>m.t+(yMax-v)/(yMax-yMin)*ph;ctx.strokeStyle="#E1E6EA";ctx.lineWidth=1;ctx.fillStyle="#66717C";ctx.font="11px Segoe UI";ctx.textAlign="right";ctx.textBaseline="middle";for(let k=0;k<=4;k++){let val=yMin+(yMax-yMin)*k/4,y=Y(val);ctx.beginPath();ctx.moveTo(m.l,y);ctx.lineTo(w-m.r,y);ctx.stroke();ctx.fillText(fmt(val),m.l-7,y)}ctx.textAlign="center";ctx.textBaseline="top";for(let k=0;k<=4;k++){let i=Math.round(z0+(z1-z0)*k/4),x=X(i);ctx.beginPath();ctx.moveTo(x,m.t);ctx.lineTo(x,h-m.b);ctx.stroke();ctx.fillText(fmt(i),x,h-m.b+7)}ctx.save();ctx.setLineDash([5,4]);ctx.strokeStyle="#8A949E";ctx.beginPath();ctx.moveTo(m.l,Y(settings.center));ctx.lineTo(w-m.r,Y(settings.center));ctx.stroke();ctx.restore();ctx.strokeStyle="#FF4F00";ctx.lineWidth=1.55;ctx.lineJoin="round";ctx.beginPath();for(let i=z0;i<=z1;i++){let x=X(i),y=Y(p.data[i]);i>z0?ctx.lineTo(x,y):ctx.moveTo(x,y)};ctx.stroke();ctx.strokeStyle="#9DA6AE";ctx.strokeRect(m.l+.5,m.t+.5,pw-1,ph-1);const idx=hoverIndex!==null?hoverIndex:cursor;if(idx>=0&&idx<p.data.length){let x=X(idx),y=Y(p.data[idx]);ctx.strokeStyle="rgba(17,24,32,.45)";ctx.beginPath();ctx.moveTo(x,m.t);ctx.lineTo(x,h-m.b);ctx.stroke();ctx.fillStyle="#FF4F00";ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill();document.getElementById("value-"+p.cfg.id).textContent=`Sample ${idx.toLocaleString()}: ${fmt(p.data[idx])} counts`}}
+function attachPointer(canvas,id){function inspect(e){const p=plots.get(id),r=canvas.getBoundingClientRect(),x=Math.max(57,Math.min(r.width-13,e.clientX-r.left)),idx=Math.round(zoom.start+(x-57)/(r.width-70)*(zoom.end-zoom.start));draw(p,Math.max(0,Math.min(p.data.length-1,idx)))}canvas.addEventListener("pointermove",inspect);canvas.addEventListener("pointerdown",e=>{canvas.setPointerCapture(e.pointerId);inspect(e)});canvas.addEventListener("pointerleave",()=>{document.getElementById("value-"+id).textContent="Move pointer over plot";draw(plots.get(id))});canvas.addEventListener("keydown",e=>{const p=plots.get(id);if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();cursor=Math.max(0,Math.min(p.data.length-1,(cursor<0?0:cursor)+(e.key==="ArrowRight"?1:-1)));plots.forEach(q=>draw(q))}})}
+function animate(t){if(!playing)return;const speed=+document.getElementById("speed").value;if(!lastTime)lastTime=t;if(t-lastTime>28/speed){cursor=(cursor+1)%settings.samples;plots.forEach(p=>draw(p));lastTime=t}requestAnimationFrame(animate)}
+document.getElementById("applyZoom").addEventListener("click",applyZoom);document.getElementById("resetZoom").addEventListener("click",()=>{zoom={start:0,end:settings.samples-1};syncZoomInputs();redrawAll()});document.getElementById("regenerate").addEventListener("click",()=>{generate();syncZoomInputs();if(document.getElementById("overlayShell").classList.contains("show"))drawOverlay()});document.getElementById("reset").addEventListener("click",()=>{document.getElementById("center").value=32768;document.getElementById("amplitude").value=8000;document.getElementById("samples").value=1000;document.getElementById("noise").value=180;document.getElementById("speed").value=1;cursor=-1;zoom={start:0,end:999};generate();syncZoomInputs()});document.getElementById("play").addEventListener("click",e=>{playing=!playing;e.currentTarget.textContent=playing?"Pause Cursor":"Play Cursor";e.currentTarget.setAttribute("aria-pressed",String(playing));if(playing){lastTime=0;requestAnimationFrame(animate)}});
+
+function setupCompare(){const a=document.getElementById("compareA"),b=document.getElementById("compareB");configs.forEach((cfg,i)=>{a.add(new Option(cfg.title,cfg.id));b.add(new Option(cfg.title,cfg.id));});a.value=configs[0].id;b.value=configs[1].id;}
+function drawOverlay(){const idA=document.getElementById("compareA").value,idB=document.getElementById("compareB").value,pA=plots.get(idA),pB=plots.get(idB);if(!pA||!pB)return;const shell=document.getElementById("overlayShell");shell.classList.add("show");document.getElementById("legendA").textContent=pA.cfg.title;document.getElementById("legendB").textContent=pB.cfg.title;document.getElementById("overlayTitle").textContent=pA.cfg.title+" vs. "+pB.cfg.title;const canvas=document.getElementById("overlayCanvas"),rect=canvas.getBoundingClientRect(),dpr=Math.max(1,window.devicePixelRatio||1);canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr);const ctx=canvas.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);const w=rect.width,h=rect.height,m={l:57,r:13,t:10,b:31},pw=w-m.l-m.r,ph=h-m.t-m.b;ctx.clearRect(0,0,w,h);ctx.fillStyle="#FBFCFD";ctx.fillRect(m.l,m.t,pw,ph);const z0=Math.max(0,zoom.start),z1=Math.min(pA.data.length-1,zoom.end);let all=pA.data.slice(z0,z1+1).concat(pB.data.slice(z0,z1+1)),lo=Math.min(...all),hi=Math.max(...all),pad=Math.max((hi-lo)*.08,500),yMin=Math.max(0,lo-pad),yMax=Math.min(FULL_SCALE,hi+pad);if(yMax<=yMin)yMax=yMin+1;const X=i=>m.l+(i-z0)/(z1-z0)*pw,Y=v=>m.t+(yMax-v)/(yMax-yMin)*ph;ctx.strokeStyle="#E1E6EA";ctx.lineWidth=1;ctx.fillStyle="#66717C";ctx.font="11px Segoe UI";ctx.textAlign="right";ctx.textBaseline="middle";for(let k=0;k<=4;k++){let val=yMin+(yMax-yMin)*k/4,y=Y(val);ctx.beginPath();ctx.moveTo(m.l,y);ctx.lineTo(w-m.r,y);ctx.stroke();ctx.fillText(fmt(val),m.l-7,y)}ctx.textAlign="center";ctx.textBaseline="top";for(let k=0;k<=4;k++){let i=Math.round(z0+(z1-z0)*k/4),x=X(i);ctx.beginPath();ctx.moveTo(x,m.t);ctx.lineTo(x,h-m.b);ctx.stroke();ctx.fillText(fmt(i),x,h-m.b+7)}function trace(data,color){ctx.strokeStyle=color;ctx.lineWidth=1.65;ctx.lineJoin="round";ctx.beginPath();for(let i=z0;i<=z1;i++){let x=X(i),y=Y(data[i]);i>z0?ctx.lineTo(x,y):ctx.moveTo(x,y)};ctx.stroke()}trace(pA.data,"#FF4F00");trace(pB.data,"#1677B8");ctx.strokeStyle="#9DA6AE";ctx.strokeRect(m.l+.5,m.t+.5,pw-1,ph-1);}
+document.getElementById("showOverlay").addEventListener("click",drawOverlay);document.getElementById("hideOverlay").addEventListener("click",()=>document.getElementById("overlayShell").classList.remove("show"));
+let resizeTimer;window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{plots.forEach(p=>draw(p));if(document.getElementById("overlayShell").classList.contains("show"))drawOverlay()},100)});
+makeRows();setupCompare();generate();syncZoomInputs();
+</script>
+</body>
+</html>
