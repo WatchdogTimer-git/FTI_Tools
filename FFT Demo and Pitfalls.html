@@ -104,7 +104,53 @@ function drawContext(p){const c=$('contextCanvas'),{x,w,h}=setupCanvas(c),span=p
 function drawWindow(raw,win,T,fs){const c=$('windowCanvas'),{x,w,h}=setupCanvas(c),processed=detrendArray(raw,$('detrend').value),windowed=processed.map((v,i)=>v*win[i]),max=Math.max(1e-9,...processed.map(Math.abs),...windowed.map(Math.abs)),a=drawAxes(x,w,h,'Time (s)','Amplitude / coefficient',-max*1.18,max*1.18,0,T),tx=Array.from({length:raw.length},(_,i)=>i/fs);line(x,processed,a.mapX,a.mapY,'#66717C',1,tx,0,T);line(x,windowed,a.mapX,a.mapY,'#FF4F00',1.7,tx,0,T);line(x,Array.from(win,v=>v*max),a.mapX,a.mapY,'#7B56A5',1.2,tx,0,T);if($('connectEnds').checked){x.strokeStyle='#B42318';x.setLineDash([5,4]);x.beginPath();x.moveTo(a.mapX((raw.length-1)/fs),a.mapY(processed[processed.length-1]));x.lineTo(a.mapX(T),a.mapY(processed[0]));x.stroke();x.setLineDash([])}}
 function displayValues(mag,power,df,enbw){let mode=$('displayMode').value;if(mode==='peak')return{v:Array.from(mag),label:'Peak amplitude (EU)'};if(mode==='rms')return{v:Array.from(mag,x=>x/Math.sqrt(2)),label:'RMS amplitude (EU)'};if(mode==='db')return{v:Array.from(mag,x=>20*Math.log10(Math.max(x,1e-12))),label:'Amplitude (dB re 1 EU peak)'};if(mode==='psd')return{v:Array.from(power,x=>x/(df*enbw)),label:'PSD (EU²/Hz)'};return{v:Array.from(power,x=>Math.sqrt(x/(df*enbw))),label:'ASD (EU/√Hz)'}}
 function drawFFT(mag,power,nyq,df,aliases,raw,fs){const c=$('fftCanvas'),{x,w,h}=setupCanvas(c),sp=spectrum(raw,$('windowType').value,fs),dv=displayValues(mag,power,df,sp.enbw);let xmin=Math.max(0,val('fftXMin')||0),xmax=Math.min(nyq,val('fftXMax')||nyq);if(xmax<=xmin){xmin=0;xmax=nyq}let k0=Math.max(0,Math.floor(xmin/df)),k1=Math.min(dv.v.length-1,Math.ceil(xmax/df)),visible=dv.v.slice(k0,k1+1),mode=$('displayMode').value,yMin=mode==='db'?Math.max(-180,Math.floor(Math.min(...visible)/10)*10):0,yMax=mode==='db'?Math.ceil(Math.max(...visible)/10)*10+5:Math.max(...visible)*1.12||1,a=drawAxes(x,w,h,'Frequency (Hz)',dv.label,yMin,yMax,xmin,xmax),freqs=dv.v.map((_,i)=>i*df);line(x,dv.v,a.mapX,a.mapY,'#FF4F00',1.7,freqs,xmin,xmax);let colors=['#2878B5','#207A4B','#7B56A5','#9A6700','#B42318'],ci=0;document.querySelectorAll('#compareWindows input:checked').forEach(cb=>{if(cb.value===$('windowType').value)return;let q=spectrum(raw,cb.value,fs),qv=displayValues(q.mag,q.power,df,q.enbw).v;line(x,qv,a.mapX,a.mapY,colors[ci++%colors.length],1.1,freqs,xmin,xmax)});aliases.forEach(o=>{if(o.a>=xmin&&o.a<=xmax){x.strokeStyle='#B42318';x.setLineDash([5,4]);x.beginPath();x.moveTo(a.mapX(o.a),a.T);x.lineTo(a.mapX(o.a),a.T+a.ph);x.stroke();x.setLineDash([])}});if($('showPeaks').checked)drawPeakLabels(x,dv.v,a,df,xmin,xmax,Math.max(1,Math.min(20,parseInt($('maxPeakLabels').value)||5)));$('fftSubtitle').textContent=dv.label+'; Nyquist = '+nice(nyq)+' Hz; display '+nice(xmin)+' to '+nice(xmax)+' Hz';lastPlot={canvas:c,a,vals:dv.v,df,label:dv.label,ctx:x,base:x.getImageData(0,0,c.width,c.height),dpr:devicePixelRatio||1}}
-function drawPeakLabels(ctx,vals,a,df,xmin,xmax,maxLabels){let peaks=[];let k0=Math.max(1,Math.ceil(xmin/df)),k1=Math.min(vals.length-2,Math.floor(xmax/df));for(let k=k0;k<=k1;k++){if(vals[k]>vals[k-1]&&vals[k]>=vals[k+1])peaks.push(k)}peaks.sort((i,j)=>vals[j]-vals[i]);let chosen=[];const minSepPx=58;for(const k of peaks){let px=a.mapX(k*df);if(chosen.every(q=>Math.abs(px-a.mapX(q*df))>=minSepPx)){chosen.push(k);if(chosen.length>=maxLabels)break}}ctx.font='10px Segoe UI';ctx.textAlign='center';for(const k of chosen){let px=a.mapX(k*df),py=a.mapY(vals[k]),label=nice(k*df,4)+' Hz / '+nice(vals[k],4);ctx.fillStyle='#FF4F00';ctx.beginPath();ctx.arc(px,py,3,0,2*Math.PI);ctx.fill();let tw=ctx.measureText(label).width+8,boxX=Math.max(a.L,Math.min(px-tw/2,a.L+a.pw-tw)),boxY=Math.max(a.T+2,py-24);ctx.fillStyle='rgba(255,255,255,.94)';ctx.strokeStyle='#D8DEE4';ctx.lineWidth=1;ctx.fillRect(boxX,boxY,tw,17);ctx.strokeRect(boxX,boxY,tw,17);ctx.fillStyle='#202A33';ctx.fillText(label,boxX+tw/2,boxY+12)}ctx.textAlign='left'}
+function drawPeakLabels(ctx,vals,a,df,xmin,xmax,maxLabels){
+  const k0=Math.max(1,Math.ceil(xmin/df)),k1=Math.min(vals.length-2,Math.floor(xmax/df));
+  const visible=[];
+  for(let k=k0;k<=k1;k++)if(Number.isFinite(vals[k]))visible.push(vals[k]);
+  if(!visible.length)return;
+
+  const sorted=visible.slice().sort((u,v)=>u-v);
+  const median=sorted[Math.floor(sorted.length/2)];
+  const deviations=sorted.map(v=>Math.abs(v-median)).sort((u,v)=>u-v);
+  const mad=deviations[Math.floor(deviations.length/2)]||0;
+  const maxVal=sorted[sorted.length-1],minVal=sorted[0],range=Math.max(maxVal-minVal,Number.EPSILON);
+  const mode=$('displayMode').value;
+
+  // Reject the numerical roundoff floor. In dB mode, keep only peaks within
+  // 80 dB of the strongest visible component. For linear displays, require a
+  // small fraction of the visible dynamic range and a modest rise above noise.
+  const heightThreshold=mode==='db'
+    ? maxVal-80
+    : Math.max(minVal+range*1e-6,median+3*mad);
+  const prominenceThreshold=mode==='db'?3:range*1e-5;
+  const radius=Math.max(2,Math.ceil(resolutionBins($('windowType').value)/2));
+  const peaks=[];
+
+  for(let k=k0;k<=k1;k++){
+    const y=vals[k];
+    if(!Number.isFinite(y)||y<heightThreshold||!(y>vals[k-1]&&y>=vals[k+1]))continue;
+    let leftMin=y,rightMin=y;
+    for(let j=Math.max(k0,k-radius);j<k;j++)leftMin=Math.min(leftMin,vals[j]);
+    for(let j=k+1;j<=Math.min(k1,k+radius);j++)rightMin=Math.min(rightMin,vals[j]);
+    const prominence=y-Math.max(leftMin,rightMin);
+    if(prominence>=prominenceThreshold)peaks.push(k);
+  }
+
+  peaks.sort((i,j)=>vals[j]-vals[i]);
+  const chosen=[],minSepPx=58;
+  for(const k of peaks){
+    const px=a.mapX(k*df);
+    if(chosen.every(q=>Math.abs(px-a.mapX(q*df))>=minSepPx)){
+      chosen.push(k);
+      if(chosen.length>=maxLabels)break;
+    }
+  }
+
+  ctx.font='10px Segoe UI';ctx.textAlign='center';
+  for(const k of chosen){let px=a.mapX(k*df),py=a.mapY(vals[k]),label=nice(k*df,4)+' Hz / '+nice(vals[k],4);ctx.fillStyle='#FF4F00';ctx.beginPath();ctx.arc(px,py,3,0,2*Math.PI);ctx.fill();let tw=ctx.measureText(label).width+8,boxX=Math.max(a.L,Math.min(px-tw/2,a.L+a.pw-tw)),boxY=Math.max(a.T+2,py-24);ctx.fillStyle='rgba(255,255,255,.94)';ctx.strokeStyle='#D8DEE4';ctx.lineWidth=1;ctx.fillRect(boxX,boxY,tw,17);ctx.strokeRect(boxX,boxY,tw,17);ctx.fillStyle='#202A33';ctx.fillText(label,boxX+tw/2,boxY+12)}
+  ctx.textAlign='left';
+}
 function updateWindowMetrics(N){const names={rect:['Rectangular','Narrowest main lobe'],hann:['Hann','General-purpose'],hamming:['Hamming','Low nearest sidelobe'],blackmanHarris:['4-term Blackman-Harris','High dynamic range'],flatTop:['Flat top','Tone amplitude']};$('windowMetricsBody').innerHTML=Object.entries(names).map(([k,n])=>{let w=windowArray(k,N),sum=w.reduce((a,b)=>a+b,0),cg=sum/N,enbw=N*w.reduce((a,b)=>a+b*b,0)/(sum*sum),re=new Float64Array(N),im=new Float64Array(N);for(let i=0;i<N;i++)re[i]=Math.cos(2*Math.PI*.5*i/N)*w[i];fft(re,im);let cr=0,ci=0;for(let i=0;i<N;i++){let ang=Math.PI*i/N;cr+=w[i]*Math.cos(ang);ci-=w[i]*Math.sin(ang)}let amp=Math.hypot(cr,ci)/sum,loss=-20*Math.log10(Math.max(amp,1e-12));return `<tr><td>${n[0]}</td><td>${nice(cg,6)}</td><td>${nice(enbw,4)}</td><td>${nice(loss,3)} dB</td><td>${n[1]}</td></tr>`}).join('')}
 inputIds.forEach(id=>$(id).addEventListener('change',()=>{document.querySelectorAll('.preset').forEach(b=>b.classList.remove('active'));updateVisibility();analyze()}));document.querySelectorAll('#compareWindows input').forEach(e=>e.addEventListener('change',analyze));$('simpleMode').onclick=()=>setMode(false);$('advancedMode').onclick=()=>setMode(true);$('connectEnds').onchange=analyze;$('updateBtn').onclick=analyze;$('newNoise').onclick=()=>{$('noiseSeed').value=(Math.random()*2147483647)|0;analyze()};$('autoX').onclick=()=>{$('fftXMin').value=0;$('fftXMax').value=val('sampleRate')/2;analyze()};$('resetBtn').onclick=()=>{setValues(defaults);setMode(false);document.querySelectorAll('.preset').forEach(b=>b.classList.toggle('active',b.dataset.preset==='coherent'))};document.querySelectorAll('.preset').forEach(b=>b.onclick=()=>{document.querySelectorAll('.preset').forEach(x=>x.classList.toggle('active',x===b));setValues(presets[b.dataset.preset]);if(['noiseDemo','filterDemo'].includes(b.dataset.preset))setMode(true)});$('fftCanvas').addEventListener('mousemove',e=>{if(!lastPlot)return;let r=lastPlot.canvas.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;if(px<lastPlot.a.L||px>lastPlot.a.L+lastPlot.a.pw||py<lastPlot.a.T||py>lastPlot.a.T+lastPlot.a.ph){$('fftTooltip').style.display='none';return}let f=lastPlot.a.xMin+(px-lastPlot.a.L)/lastPlot.a.pw*(lastPlot.a.xMax-lastPlot.a.xMin),k=Math.max(0,Math.min(lastPlot.vals.length-1,Math.round(f/lastPlot.df))),freq=k*lastPlot.df,value=lastPlot.vals[k];analyze();let ctx=lastPlot.ctx;ctx.save();ctx.strokeStyle='rgba(17,24,32,.55)';ctx.lineWidth=1;ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(lastPlot.a.mapX(freq),lastPlot.a.T);ctx.lineTo(lastPlot.a.mapX(freq),lastPlot.a.T+lastPlot.a.ph);ctx.stroke();ctx.setLineDash([]);let cy=lastPlot.a.mapY(value);if(cy>=lastPlot.a.T&&cy<=lastPlot.a.T+lastPlot.a.ph){ctx.fillStyle='#111820';ctx.beginPath();ctx.arc(lastPlot.a.mapX(freq),cy,3.5,0,2*Math.PI);ctx.fill()}ctx.restore();$('markerReadout').textContent='Frequency: '+nice(freq,6)+' Hz | Bin: '+k+' | '+lastPlot.label+': '+nice(value,6);let tip=$('fftTooltip');tip.textContent=nice(freq,6)+' Hz | '+nice(value,6);tip.style.display='block';tip.style.left=Math.min(px+12,r.width-160)+'px';tip.style.top=Math.max(4,py-30)+'px'});$('fftCanvas').addEventListener('mouseleave',()=>{$('fftTooltip').style.display='none';analyze()});let resizeTimer;addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(analyze,100)});setMode(false);updateVisibility();analyze();
 </script></body></html>
